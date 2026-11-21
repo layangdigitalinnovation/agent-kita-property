@@ -15,14 +15,46 @@ class ListingController extends Controller
 {
     public function index(Request $request)
     {
+        $perPage = (int) $request->get('per_page', 25);
+        if (!in_array($perPage, [10, 25, 50, 100])) {
+            $perPage = 25;
+        }
+
         $listings = Listing::query()
             ->with(['area', 'propertyType', 'agent'])
             ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%' . $request->string('q') . '%'))
             ->orderByPriority()
-            ->paginate(15)
+            ->paginate($perPage)
             ->withQueryString();
 
         return view('admin.listings.index', compact('listings'));
+    }
+
+    public function export(Request $request)
+    {
+        $listings = Listing::query()
+            ->with(['area', 'propertyType', 'agent'])
+            ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%' . $request->string('q') . '%'))
+            ->orderByPriority()
+            ->get();
+
+        $fileName = 'listings-' . date('Y-m-d-His') . '.xlsx';
+        $writer = \Spatie\SimpleExcel\SimpleExcelWriter::streamDownload($fileName);
+
+        foreach ($listings as $listing) {
+            $writer->addRow([
+                'ID' => $listing->id,
+                'Listing Title' => $listing->title,
+                'Agent' => $listing->agent->name ?? 'Admin',
+                'Property Type' => $listing->propertyType->name ?? '-',
+                'Area' => $listing->area->name ?? '-',
+                'Price' => $listing->price,
+                'Status' => $listing->status,
+                'Published' => $listing->is_published ? 'Yes' : 'No',
+            ]);
+        }
+
+        $writer->toBrowser();
     }
 
     public function updateOrderAjax(Request $request, Listing $listing)

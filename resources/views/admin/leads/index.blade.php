@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Data Leads (Titip Properti) — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Data Leads (Titip Properti) — Agent Kita Property')
 
 @section('content')
 <div class="flex flex-col md:flex-row justify-between md:items-center gap-4 mb-6">

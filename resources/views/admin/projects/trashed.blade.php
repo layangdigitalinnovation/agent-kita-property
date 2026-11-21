@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Project Terhapus — Admin MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Project Terhapus — Admin Agent Kita Property')
 
 @section('content')
 <div class="flex items-center justify-between mb-6">

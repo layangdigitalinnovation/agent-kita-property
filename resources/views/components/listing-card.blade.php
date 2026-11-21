@@ -5,19 +5,19 @@
         <img src="{{ $listing->cover_image ? asset('storage/'.$listing->cover_image) : asset('images/hero-skyline.png') }}"
              alt="{{ $listing->title }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         @if ($listing->badge)
-            <span class="absolute left-2.5 top-2.5 h-[22px] px-2.5 rounded-full bg-gradient-to-r from-[#0a7cff] to-[#0054ef] text-white inline-flex items-center text-[10px] font-black uppercase z-20">
+            <span class="absolute left-2.5 top-2.5 h-[22px] px-2.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-white inline-flex items-center text-[10px] font-black uppercase z-20 shadow-sm">
                 {{ $listing->badge }}
             </span>
         @endif
         @auth
             <form action="{{ route('listings.toggle-save', $listing) }}" method="POST" class="absolute top-2.5 right-2.5 z-20">
                 @csrf
-                <button type="submit" aria-label="Simpan" class="w-7 h-7 rounded-full grid place-items-center shadow {{ $saved ? 'bg-brand-blue text-white' : 'bg-white/90 text-brand-blue' }}">
+                <button type="submit" aria-label="Simpan" class="w-7 h-7 rounded-full grid place-items-center shadow {{ $saved ? 'bg-brand-red text-white' : 'bg-white/90 text-brand-red hover:bg-white' }} transition-colors">
                     {{ $saved ? '♥' : '♡' }}
                 </button>
             </form>
         @else
-            <a href="{{ route('login') }}" aria-label="Masuk untuk menyimpan" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full grid place-items-center shadow bg-white/90 text-brand-blue z-20">♡</a>
+            <a href="{{ route('login') }}" aria-label="Masuk untuk menyimpan" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full grid place-items-center shadow bg-white/90 text-brand-red hover:bg-white z-20 transition-colors">♡</a>
         @endauth
     </div>
     <div class="p-3.5 pb-4 flex flex-col flex-1">

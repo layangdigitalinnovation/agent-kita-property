@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Proyek Baru dari Developer Terpercaya — MaxinPro')
+@section('title', 'Proyek Baru dari Developer Terpercaya — Agent Kita Property')
 @section('meta_description', 'Daftar proyek baru dari developer terpercaya di Tangerang, Jakarta, dan sekitarnya. Lihat harga perdana, sisa unit, dan status launching terbaru.')
 @section('canonical', request('page', 1) > 1
     ? route('projects.index') . '?page=' . (int) request('page')
@@ -18,8 +18,8 @@
 <section class="max-w-[1280px] mx-auto px-8 mt-6 flex items-center gap-2.5 flex-wrap">
     @foreach (['' => 'Semua', 'Launching' => 'Launching', 'Premium' => 'Premium', 'New Cluster' => 'New Cluster', 'Sold Out' => 'Sold Out'] as $value => $label)
         <a href="{{ route('projects.index', $value ? ['status' => $value] : []) }}"
-           class="h-[38px] px-[18px] rounded-full border inline-flex items-center text-[12.5px] font-extrabold
-           {{ request('status', '') === $value ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-line text-brand-navy' }}">
+           class="h-[38px] px-[18px] rounded-full border inline-flex items-center text-[12.5px] font-extrabold transition-colors
+           {{ request('status', '') === $value ? 'bg-brand-red text-white border-brand-red shadow-sm shadow-brand-red/30' : 'border-brand-line text-brand-navy hover:border-brand-red hover:text-brand-red' }}">
             {{ $label }}
         </a>
     @endforeach
@@ -37,12 +37,12 @@
 </section>
 
 <section class="max-w-[1280px] mx-auto px-8 mb-16">
-    <div class="rounded-2xl bg-gradient-to-r from-[#003ac0] to-[#001a68] text-white p-9 flex items-center justify-between gap-6 flex-wrap">
+    <div class="rounded-2xl bg-gradient-to-r from-brand-navy via-[#0d224d] to-[#0a192f] border border-white/10 shadow-xl text-white p-9 flex items-center justify-between gap-6 flex-wrap">
         <div>
             <h2 class="text-[21px] font-black mb-2">Punya project baru untuk dipasarkan?</h2>
-            <p class="text-[13px] font-semibold opacity-90">Jadi developer partner MaxinPro dan jangkau ribuan calon pembeli aktif.</p>
+            <p class="text-[13px] font-semibold opacity-90">Jadi developer partner Agent Kita Property dan jangkau ribuan calon pembeli aktif.</p>
         </div>
-        <a href="https://wa.me/{{ setting('whatsapp_number', '6281112345678') }}" target="_blank" rel="noopener" class="h-12 px-6 rounded-[10px] bg-white text-brand-navy font-extrabold inline-flex items-center">Hubungi Tim Kami</a>
+        <a href="https://wa.me/{{ setting('whatsapp_number', '6289680781999') }}" target="_blank" rel="noopener" class="h-12 px-6 rounded-[10px] bg-brand-red hover:bg-brand-red-hover text-white font-extrabold inline-flex items-center shadow-lg shadow-brand-red/30 transition-all">Hubungi Tim Kami</a>
     </div>
 </section>
 @endsection

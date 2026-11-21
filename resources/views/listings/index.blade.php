@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @section('title', request('page', 1) > 1
-    ? 'Listing Properti Dijual — Halaman ' . request('page') . ' | MaxinPro'
-    : 'Listing Properti Dijual di Jabodetabek — MaxinPro')
-@section('meta_description', 'Jelajahi listing properti dijual di Jabodetabek. Filter berdasarkan tipe, harga, dan jumlah kamar untuk menemukan rumah impian Anda bersama agen MaxinPro.')
+    ? 'Listing Properti Dijual — Halaman ' . request('page') . ' | Agent Kita Property'
+    : 'Listing Properti Dijual di Jabodetabek — Agent Kita Property')
+@section('meta_description', 'Jelajahi listing properti dijual di Jabodetabek. Filter berdasarkan tipe, harga, dan jumlah kamar untuk menemukan rumah impian Anda bersama agen Agent Kita Property.')
 {{-- Canonical keeps the page number (so deep pages stay indexable) but drops
      filter/sort params, which would otherwise create near-duplicate URLs. --}}
 @section('canonical', request('page', 1) > 1
@@ -22,22 +22,22 @@
                     <input type="hidden" name="type[]" value="{{ $t }}">
                 @endforeach
             @endif
-            <label class="h-12 border border-brand-line rounded-[10px] bg-white flex items-center gap-3 px-4">
+            <label class="h-12 border border-brand-line rounded-[10px] bg-white flex items-center gap-3 px-4 focus-within:border-brand-red focus-within:ring-2 focus-within:ring-brand-red/20 transition-all">
                 <span>🔍</span>
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari lokasi, nama properti, atau keyword" class="w-full border-0 outline-none text-[14px] font-semibold">
             </label>
-            <select name="sort" class="h-12 border border-brand-line rounded-[10px] px-4 text-[13px] font-bold text-brand-navy bg-white">
+            <select name="sort" class="h-12 border border-brand-line rounded-[10px] px-4 text-[13px] font-bold text-brand-navy bg-white focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none transition-all">
                 <option value="terbaru" @selected(request('sort', 'terbaru') === 'terbaru')>Urutkan: Terbaru</option>
                 <option value="harga_asc" @selected(request('sort') === 'harga_asc')>Harga Terendah</option>
                 <option value="harga_desc" @selected(request('sort') === 'harga_desc')>Harga Tertinggi</option>
             </select>
-            <select name="bedrooms" class="h-12 border border-brand-line rounded-[10px] px-4 text-[13px] font-bold text-brand-navy bg-white">
+            <select name="bedrooms" class="h-12 border border-brand-line rounded-[10px] px-4 text-[13px] font-bold text-brand-navy bg-white focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none transition-all">
                 <option value="">Kamar Tidur</option>
                 @foreach ([1,2,3,4] as $n)
                     <option value="{{ $n }}" @selected((int) request('bedrooms') === $n)>{{ $n }}+ KT</option>
                 @endforeach
             </select>
-            <button type="submit" class="h-12 min-w-[120px] rounded-[10px] bg-gradient-to-r from-[#0069ff] to-[#004de7] text-white font-extrabold text-[13px]">Cari</button>
+            <button type="submit" class="h-12 min-w-[120px] rounded-[10px] bg-gradient-to-r from-brand-red to-brand-red-hover text-white font-extrabold text-[13px] shadow-md shadow-brand-red/20 hover:opacity-95 transition-opacity">Cari</button>
         </form>
     </div>
 </section>

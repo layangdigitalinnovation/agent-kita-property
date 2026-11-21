@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Kelola Project — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Kelola Project — Agent Kita Property')
 
 @section('content')
 <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4 mb-6">

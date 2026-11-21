@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', ($permission->exists ? 'Edit' : 'Tambah') . ' Permission — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', ($permission->exists ? 'Edit' : 'Tambah') . ' Permission — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">

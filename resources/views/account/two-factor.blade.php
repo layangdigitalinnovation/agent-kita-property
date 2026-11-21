@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Verifikasi Dua Langkah — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Verifikasi Dua Langkah — Agent Kita Property')
 
 @section('content')
 <h1 class="text-brand-navy text-[20px] font-black mb-6">Verifikasi Dua Langkah (2FA)</h1>

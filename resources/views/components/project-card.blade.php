@@ -4,17 +4,17 @@
     <div class="relative bg-brand-soft shrink-0 w-full" style="padding-bottom: 56.25%;">
         <img src="{{ $project->cover_image ? asset('storage/'.$project->cover_image) : asset('images/hero-skyline.png') }}"
              alt="{{ $project->name }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
-        <span class="absolute left-3 top-3 h-6 px-3 rounded-full bg-gradient-to-r from-[#0a7cff] to-[#0054ef] text-white inline-flex items-center text-[10.5px] font-black uppercase z-20">
+        <span class="absolute left-3 top-3 h-6 px-3 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-white inline-flex items-center text-[10.5px] font-black uppercase z-20 shadow-sm">
             {{ $project->status }}
         </span>
         <span class="absolute right-3 top-3 h-6 px-2.5 rounded-full text-white inline-flex items-center text-[10px] font-black shadow-md z-20" style="background: linear-gradient(to right, #f97316, #ea580c);">
             ✓ Official Partner
         </span>
     </div>
-    <div class="p-4 pb-4.5 flex flex-col flex-1">
+    <div class="p-4 pb-4 flex flex-col flex-1">
         <div class="flex items-center justify-between mb-1.5">
             @if ($project->propertyType)
-                <span class="text-brand-blue text-[10.5px] font-black uppercase tracking-wide">{{ $project->propertyType->name }}</span>
+                <span class="text-brand-red text-[10.5px] font-black uppercase tracking-wide">{{ $project->propertyType->name }}</span>
             @else
                 <span></span>
             @endif

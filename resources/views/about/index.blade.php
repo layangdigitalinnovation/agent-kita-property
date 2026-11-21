@@ -1,28 +1,28 @@
 @extends('layouts.app')
 
-@section('title', 'Tentang Kami — MaxinPro')
-@section('meta_description', 'MaxinPro adalah partner properti terpercaya Anda di kawasan Jabodetabek, menyederhanakan proses jual, beli, dan KPR.')
+@section('title', 'Tentang Kami — Agent Kita Property')
+@section('meta_description', 'Agent Kita Property (PT. Cipta kreativitas persada) adalah partner properti terpercaya Anda di kawasan Jabodetabek, menyederhanakan proses jual, beli, dan KPR.')
 
 @section('content')
 <!-- Hero Section -->
-<section class="relative bg-[#06143b] text-white pt-24 pb-32 overflow-hidden">
+<section class="relative bg-gradient-to-b from-[#0a192f] via-[#071326] to-[#040e24] text-white pt-24 pb-32 overflow-hidden">
     <!-- Abstract Glow Effects -->
-    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-blue/30 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-indigo-600/20 rounded-full blur-[100px] -ml-20 -mb-20 pointer-events-none"></div>
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-red/20 rounded-full blur-[100px] -mr-40 -mt-40 pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-red-800/15 rounded-full blur-[100px] -ml-20 -mb-20 pointer-events-none"></div>
     
     <!-- Fine Grid Background Pattern (Subtle) -->
     <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PHBhdHRlcm4gaWQ9ImdyaWQiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVybmtuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgNDBoNDBWMEgwem0zOS0zOU0xIDFtMzggMG0tMzggMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjA1KSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-50 pointer-events-none"></div>
 
     <div class="max-w-[1280px] mx-auto px-8 relative z-10 text-center">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-blue-300 font-extrabold text-[12px] uppercase tracking-widest mb-6 backdrop-blur-sm border border-white/10">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-red-200 font-extrabold text-[12px] uppercase tracking-widest mb-6 backdrop-blur-sm border border-white/10">
             Tentang Kami
         </span>
         <h1 class="text-[36px] min-[900px]:text-[52px] font-black max-w-4xl mx-auto leading-[1.15] mb-6 tracking-tight">
             Partner Properti Terpercaya untuk <br class="hidden min-[900px]:block"> 
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-indigo-300">Setiap Keputusan Penting Anda</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-300 to-amber-200">Setiap Keputusan Penting Anda</span>
         </h1>
-        <p class="text-[16px] font-medium max-w-2xl mx-auto text-white/70 leading-relaxed">
-            MaxinPro membantu ribuan keluarga dan investor menemukan, menjual, dan membiayai properti di kawasan Jabodetabek dengan proses yang 100% transparan dan aman.
+        <p class="text-[16px] font-medium max-w-2xl mx-auto text-white/80 leading-relaxed">
+            Agent Kita Property (PT. Cipta kreativitas persada) membantu keluarga dan investor menemukan, menjual, dan membiayai properti di kawasan Jabodetabek dengan proses yang 100% transparan dan aman.
         </p>
     </div>
 </section>
@@ -37,7 +37,7 @@
             ['label' => 'Berdiri Sejak', 'value' => '2022'],
         ] as $stat)
             <div class="bg-white rounded-3xl p-8 text-center shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-brand-line/50 transition-transform duration-300 hover:-translate-y-1">
-                <div class="text-[36px] min-[900px]:text-[48px] font-black text-transparent bg-clip-text bg-gradient-to-br from-brand-blue to-purple-600 mb-2 drop-shadow-sm tracking-tighter">{{ $stat['value'] }}</div>
+                <div class="text-[36px] min-[900px]:text-[48px] font-black text-transparent bg-clip-text bg-gradient-to-br from-brand-red to-rose-700 mb-2 drop-shadow-sm tracking-tighter">{{ $stat['value'] }}</div>
                 <div class="text-[#5e6a84] text-[13px] font-extrabold uppercase tracking-wide">{{ $stat['label'] }}</div>
             </div>
         @endforeach
@@ -48,29 +48,69 @@
 <section class="max-w-[1000px] mx-auto px-8 mb-24">
     <div class="bg-white rounded-[32px] p-8 lg:p-14 shadow-soft border border-brand-line/50 relative overflow-hidden">
         <!-- Decoration -->
-        <div class="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-bl-full -mr-10 -mt-10 pointer-events-none"></div>
+        <div class="absolute top-0 right-0 w-32 h-32 bg-red-50 rounded-bl-full -mr-10 -mt-10 pointer-events-none"></div>
         
         <div class="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
             <!-- Left Header -->
             <div class="md:w-1/3 shrink-0 relative z-10">
                 <h2 class="text-[28px] lg:text-[36px] font-black text-brand-navy leading-tight relative">
                     Cerita<br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-blue2">Perjalanan Kami</span>
-                    <div class="absolute -left-6 top-2 w-1.5 h-16 bg-brand-blue rounded-full hidden md:block"></div>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-rose-600">Perjalanan Kami</span>
+                    <div class="absolute -left-6 top-2 w-1.5 h-16 bg-brand-red rounded-full hidden md:block"></div>
                 </h2>
             </div>
             
             <!-- Right Content -->
             <div class="md:w-2/3 relative z-10">
-                <div class="prose prose-lg prose-blue text-[#4a5568] leading-[1.8] font-medium text-[15.5px]">
+                <div class="prose prose-lg text-[#4a5568] leading-[1.8] font-medium text-[15.5px]">
                     <p class="mb-5">
-                        MaxinPro berdiri dengan satu keyakinan sederhana: <strong class="text-brand-navy">mencari, menjual, atau membiayai properti seharusnya tidak rumit.</strong>
+                        <strong class="text-brand-navy font-black">Agent Kita Property</strong> berada di bawah legalitas resmi <strong class="text-brand-navy font-bold">PT. Cipta kreativitas persada</strong>, didirikan dengan satu keyakinan sederhana: <strong class="text-brand-navy">mencari, menjual, atau membiayai properti seharusnya tidak rumit.</strong>
                     </p>
                     <p class="mb-5">
-                        Kami membangun platform yang menggabungkan kemudahan teknologi dengan sentuhan personal manusia. Di sini, Anda akan menemukan <em>listing</em> properti terkurasi yang berkualitas, didukung oleh jaringan agen berpengalaman, dan simulasi KPR yang terintegrasi penuh dalam satu tempat.
+                        Kami membangun platform yang menggabungkan kemudahan teknologi digital dengan sentuhan personal manusia. Di sini, Anda akan menemukan <em>listing</em> properti terkurasi yang berkualitas, didukung oleh jaringan agen berpengalaman, dan konsultasi KPR yang terintegrasi penuh dalam satu tempat.
                     </p>
                     <p>
-                        Saat ini, kami bekerja sama secara eksklusif dengan puluhan developer terpercaya untuk proyek-proyek perumahan & apartemen baru. Tidak hanya itu, ratusan agen profesional kami tersebar luas dan selalu siap sedia mendampingi Anda di setiap langkah proses jual, beli, hingga titip properti dengan standar transparansi tertinggi.
+                        Saat ini, kami bekerja sama secara eksklusif dengan puluhan developer terpercaya untuk proyek-proyek perumahan & apartemen baru di Jabodetabek. Tim agen kami selalu siap sedia mendampingi Anda di setiap langkah proses jual, beli, hingga titip properti dengan standar transparansi dan profesionalisme tertinggi.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Company Info Card -->
+<section class="max-w-[1000px] mx-auto px-8 mb-24">
+    <div class="bg-gradient-to-br from-[#0a192f] to-[#040e24] text-white rounded-[32px] p-8 lg:p-12 shadow-xl border border-red-500/20 relative overflow-hidden">
+        <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-brand-red/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-red/20 text-red-300 font-extrabold text-[11px] uppercase tracking-wider mb-4 border border-brand-red/30">
+                Informasi Resmi Perusahaan
+            </span>
+            <h2 class="text-[26px] lg:text-[32px] font-black text-white mb-6">PT. Cipta kreativitas persada</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4 border-t border-white/10">
+                <div>
+                    <div class="text-[11.5px] font-extrabold uppercase tracking-wider text-white/50 mb-1.5">Alamat Kantor</div>
+                    <p class="text-[13.5px] text-white/90 leading-relaxed font-semibold">
+                        Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti kaya, kec. Setu, tangerang selatan
+                    </p>
+                </div>
+                <div>
+                    <div class="text-[11.5px] font-extrabold uppercase tracking-wider text-white/50 mb-1.5">Nomor Telepon / WA</div>
+                    <p class="text-[15px] text-white font-black">
+                        <a href="https://wa.me/{{ preg_replace('/[^0-9]/', '', setting('whatsapp_number', '089680781999')) }}" target="_blank" rel="noopener" class="text-amber-300 hover:text-amber-200 transition-colors">
+                            {{ setting('whatsapp_number', '0896-8078-1999') }}
+                        </a>
+                    </p>
+                    <div class="text-[11.5px] text-white/60 font-medium mt-1">Senin - Minggu (08:00 - 20:00 WIB)</div>
+                </div>
+                <div>
+                    <div class="text-[11.5px] font-extrabold uppercase tracking-wider text-white/50 mb-1.5">Email Resmi</div>
+                    <p class="text-[13px] sm:text-[14px] text-white font-bold">
+                        <a href="mailto:{{ setting('contact_email', 'ciptakreativitaspersada@gmail.com') }}" class="hover:text-red-300 transition-colors whitespace-nowrap">
+                            {{ setting('contact_email', 'ciptakreativitaspersada@gmail.com') }}
+                        </a>
                     </p>
                 </div>
             </div>
@@ -88,10 +128,10 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-[1000px] mx-auto">
         <!-- Vision -->
         <div class="bg-gradient-to-br from-[#f8fafc] to-[#f1f5f9] rounded-[32px] p-10 shadow-inner border border-white relative overflow-hidden group">
-            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-blue-500/5 to-purple-500/5 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-red-500/5 to-rose-500/5 transition-opacity duration-500"></div>
             
             <div class="relative z-10">
-                <div class="w-16 h-16 rounded-2xl bg-white shadow-lg text-brand-blue flex items-center justify-center mb-8 border border-brand-line/50 transform group-hover:scale-110 transition-transform duration-300">
+                <div class="w-16 h-16 rounded-2xl bg-white shadow-lg text-brand-red flex items-center justify-center mb-8 border border-brand-line/50 transform group-hover:scale-110 transition-transform duration-300">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                 </div>
                 <h3 class="text-brand-navy text-[22px] font-black mb-3">Visi</h3>

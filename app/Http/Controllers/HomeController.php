@@ -13,17 +13,17 @@ class HomeController extends Controller
     public function index()
     {
         $projects = Project::query()
-            ->with(['area', 'developer', 'propertyType'])
+            ->with(['area', 'developer', 'propertyType', 'images'])
             ->published()
             ->orderByPriority()
             ->take(10)
             ->get();
 
         $listings = Listing::query()
-            ->with(['area'])
+            ->with(['area', 'propertyType', 'images'])
             ->active()
             ->orderByPriority()
-            ->take(6)
+            ->take(8)
             ->get();
 
         $popularAreas = Area::query()
@@ -52,7 +52,8 @@ class HomeController extends Controller
         $savedIds = auth()->check() ? auth()->user()->savedListings()->pluck('listing_id')->all() : [];
 
         $propertyTypes = \App\Models\PropertyType::all();
+        $areas = Area::all();
 
-        return view('home', compact('projects', 'listings', 'popularAreas', 'articles', 'testimonials', 'stats', 'savedIds', 'propertyTypes'));
+        return view('home', compact('projects', 'listings', 'popularAreas', 'areas', 'articles', 'testimonials', 'stats', 'savedIds', 'propertyTypes'));
     }
 }

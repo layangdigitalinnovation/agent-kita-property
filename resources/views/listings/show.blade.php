@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $listing->title . ' — ' . $listing->area->name . ' | MaxinPro')
+@section('title', $listing->title . ' — ' . $listing->area->name . ' | Agent Kita Property')
 @section('meta_description', Str::limit(strip_tags($listing->description ?: ($listing->title . ' di ' . $listing->area->name . ', ' . $listing->area->city . '. ' . $listing->bedrooms . ' kamar tidur, ' . $listing->land_area . ' m² tanah. Harga ' . $listing->formatted_price . '.')), 155))
 @section('og_type', 'product')
 @section('og_image', $listing->cover_image ? asset('storage/' . $listing->cover_image) : asset('images/og-default.jpg'))
@@ -63,7 +63,7 @@
             <img src="{{ $listing->cover_image ? asset('storage/'.$listing->cover_image) : asset('images/placeholder-property.jpg') }}" alt="{{ $listing->title }}" class="w-full h-full object-cover cursor-pointer hover:opacity-90 transition-opacity lightbox-trigger">
             @if($listing->youtube_url)
                 <a href="{{ $listing->youtube_url }}" target="_blank" class="absolute bottom-4 right-4 bg-white hover:bg-gray-50 text-brand-navy font-extrabold text-[13px] py-2 px-4 rounded-lg shadow-md flex items-center gap-2 transition-colors">
-                    <svg class="w-4 h-4 text-[#0069ff]" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    <svg class="w-4 h-4 text-brand-red" fill="currentColor" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
                     Video
                 </a>
             @endif
@@ -99,26 +99,26 @@
         @auth
             <form action="{{ route('listings.toggle-save', $listing) }}" method="POST" class="mb-4">
                 @csrf
-                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 h-11 rounded-[10px] border {{ $isSaved ? 'border-brand-blue text-brand-blue' : 'border-brand-line text-brand-navy' }} font-extrabold text-[13px]">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 h-11 rounded-[10px] border {{ $isSaved ? 'border-brand-red text-brand-red bg-red-50/50' : 'border-brand-line text-brand-navy' }} font-extrabold text-[13px] hover:border-brand-red hover:text-brand-red transition-colors">
                     {{ $isSaved ? '♥ Tersimpan di Favorit' : '♡ Simpan ke Favorit' }}
                 </button>
             </form>
         @else
-            <a href="{{ route('login') }}" class="w-full mb-4 inline-flex items-center justify-center gap-2 h-11 rounded-[10px] border border-brand-line text-brand-navy font-extrabold text-[13px]">
+            <a href="{{ route('login') }}" class="w-full mb-4 inline-flex items-center justify-center gap-2 h-11 rounded-[10px] border border-brand-line text-brand-navy font-extrabold text-[13px] hover:border-brand-red hover:text-brand-red transition-colors">
                 ♡ Masuk untuk Menyimpan
             </a>
         @endauth
         @if ($listing->agent)
             <div class="flex items-center gap-3 mb-4 pb-4 border-b border-brand-line">
-                <div class="w-11 h-11 rounded-full bg-brand-soft grid place-items-center text-brand-blue font-black">{{ Str::substr($listing->agent->name, 0, 1) }}</div>
+                <div class="w-11 h-11 rounded-full bg-red-50 border border-brand-red/20 grid place-items-center text-brand-red font-black">{{ Str::substr($listing->agent->name, 0, 1) }}</div>
                 <div>
                     <strong class="block text-brand-navy text-[13.5px] font-extrabold">{{ $listing->agent->name }}</strong>
-                    <span class="text-[11.5px] font-bold text-[#7a8399]">Agen MaxinPro</span>
+                    <span class="text-[11.5px] font-bold text-[#7a8399]">Agen Agent Kita Property</span>
                 </div>
             </div>
         @endif
-        <a href="https://wa.me/{{ setting('whatsapp_number', '6281112345678') }}?text={{ urlencode('Hai, saya tertarik dengan informasi lokasi ' . $listing->title . '. Mohon informasi nya terkait unit tersebut: ' . route('listings.show', $listing)) }}" target="_blank" rel="noopener"
-           class="w-full inline-flex items-center justify-center h-12 rounded-[10px] bg-gradient-to-r from-[#0069ff] to-[#004de7] text-white font-extrabold text-[13.5px]">
+        <a href="https://wa.me/{{ setting('whatsapp_number', '6289680781999') }}?text={{ urlencode('Hai, saya tertarik dengan informasi lokasi ' . $listing->title . '. Mohon informasi nya terkait unit tersebut: ' . route('listings.show', $listing)) }}" target="_blank" rel="noopener"
+           class="w-full inline-flex items-center justify-center h-12 rounded-[10px] bg-gradient-to-r from-brand-red to-brand-red-hover text-white font-extrabold text-[13.5px] shadow-lg shadow-brand-red/25 hover:opacity-95 transition-opacity">
             Hubungi via WhatsApp
         </a>
     </aside>

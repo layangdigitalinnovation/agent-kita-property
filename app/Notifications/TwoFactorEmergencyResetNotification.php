@@ -33,7 +33,7 @@ class TwoFactorEmergencyResetNotification extends Notification implements Should
         );
 
         return (new MailMessage())
-            ->subject('Permintaan Nonaktifkan Verifikasi Dua Langkah — MaxinPro')
+            ->subject('Permintaan Nonaktifkan Verifikasi Dua Langkah — Agent Kita Property')
             ->greeting('Permintaan reset 2FA diterima')
             ->line('Seseorang (semoga Anda) meminta untuk menonaktifkan verifikasi dua langkah pada akun ini karena kehilangan akses ke aplikasi authenticator dan kode pemulihan.')
             ->action('Nonaktifkan Verifikasi Dua Langkah', $url)

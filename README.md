@@ -1,12 +1,7 @@
-# MaxinPro — Website Properti (Laravel + MySQL)
+# Agent Kita Property (AKP) — Platform Properti Modern
 
-> **Status terkini:** proyek sudah melewati beberapa putaran pengembangan (login &
-> panel admin/agen, SEO, 2FA, optimasi gambar, dashboard analitik, hingga fitur
-> "Proyek Baru" dengan urutan prioritas). **Mulai dari checklist konsolidasi di bawah**,
-> baru masuk ke bab-bab detail kalau butuh penjelasan lebih dalam soal satu fitur tertentu.
-
-Overlay aplikasi untuk **maxinpro.com**, dibangun berdasarkan `Maxinpro_website_review.zip`
-(design handoff: Header/Footer/Home/Listing/Project/TitipProperti/KPR/About).
+Platform properti terpercaya untuk hunian, investasi, dan ruang usaha (PT. Cipta Kreativitas Persada, Tangerang Selatan).
+Dibangun dengan **Laravel 11, Tailwind CSS, MySQL**, dan blade views teroptimasi.
 
 > **Penting:** Folder ini bukan instalasi Laravel yang lengkap (tidak ada `vendor/`,
 > `bootstrap/`, atau file inti framework lain) — ini adalah **overlay berisi kode

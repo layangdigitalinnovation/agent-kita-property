@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Panel MaxinPro')</title>
+    <title>@yield('title', 'Panel Agent Kita Property')</title>
     {{-- Internal panel: must never be crawled or indexed by search engines. --}}
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -23,8 +25,8 @@
         /* Custom Sleek Scrollbar */
         .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #60a5fa; border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #f87171; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #dc2626; }
     </style>
 </head>
 <body class="font-sans bg-brand-soft h-screen overflow-hidden">
@@ -36,8 +38,14 @@
         
         <aside id="sidebar" class="fixed inset-y-0 left-0 -translate-x-full min-[900px]:translate-x-0 transition-transform duration-300 z-50 w-64 bg-gradient-to-b from-brand-navy to-brand-ink text-white flex flex-col border-r border-brand-ink shadow-2xl min-[900px]:static min-[900px]:shadow-xl shrink-0">
             <div class="h-16 min-[900px]:h-[84px] flex items-center justify-between min-[900px]:justify-center px-6 border-b border-white/5 relative">
-                <a href="{{ route('home') }}" class="transition-transform duration-300 hover:scale-105">
-                    <img src="{{ asset('images/logo-cropped.png') }}" alt="MaxinPro" class="h-5 min-[900px]:h-6 object-contain grayscale invert contrast-200 mix-blend-screen opacity-90 hover:opacity-100">
+                <a href="{{ route('home') }}" class="flex items-center gap-2.5 transition-transform duration-300 hover:scale-105">
+                    <img src="{{ asset('images/akp-emblem.png') }}" alt="Agent Kita Property" class="h-8 w-auto object-contain">
+                    <div class="flex flex-col leading-none">
+                        <span class="text-[15px] font-black tracking-tight text-white flex items-center">
+                            Agent <span class="text-brand-red font-black ml-1">KITA</span>
+                        </span>
+                        <span class="text-[7.5px] font-extrabold uppercase tracking-widest text-white/50 mt-0.5">Property Panel</span>
+                    </div>
                 </a>
                 <button id="close-sidebar-btn" class="min-[900px]:hidden text-white/50 hover:text-white p-1">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>

@@ -24,11 +24,11 @@ class Lead extends Model
     /**
      * wa.me link, pre-filled with a friendly opener referencing what they
      * submitted — so whoever clicks it doesn't have to type the number or
-     * the greeting by hand. Recipient's phone, not MaxinPro's own number.
+     * the greeting by hand. Recipient's phone, not Agent Kita Property's own number.
      */
     public function waLink(): string
     {
-        $greeting = "Halo {$this->name}, terima kasih sudah mengajukan Titip Properti di MaxinPro"
+        $greeting = "Halo {$this->name}, terima kasih sudah mengajukan Titip Properti di Agent Kita Property"
             . ($this->propertyType ? " untuk {$this->propertyType->name}" : '')
             . " di {$this->city}. Kami ingin menindaklanjuti pengajuan Anda.";
 

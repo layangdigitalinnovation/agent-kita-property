@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Ganti Kata Sandi — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Ganti Kata Sandi — Agent Kita Property')
 
 @section('content')
 <h1 class="text-brand-navy text-[20px] font-black mb-6">Ganti Kata Sandi</h1>

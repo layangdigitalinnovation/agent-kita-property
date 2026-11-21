@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Atur Urutan Proyek Baru — Admin MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Atur Urutan Proyek Baru — Admin Agent Kita Property')
 
 @push('scripts')
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>

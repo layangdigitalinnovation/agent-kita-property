@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Sampah Listing — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Sampah Listing — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">

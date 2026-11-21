@@ -11,7 +11,11 @@ class TestimonialController extends Controller
 {
     public function index(\Illuminate\Http\Request $request)
     {
-        $testimonials = Testimonial::query()->when($request->filled('q'), fn($q) => $q->where('author_name', 'like', '%' . $request->string('q') . '%'))->latest()->paginate(20)->withQueryString();
+        $testimonials = Testimonial::query()
+            ->when($request->filled('q'), fn($q) => $q->where('name', 'like', '%' . $request->string('q') . '%')->orWhere('quote', 'like', '%' . $request->string('q') . '%'))
+            ->latest()
+            ->paginate(20)
+            ->withQueryString();
 
         return view('admin.testimonials.index', compact('testimonials'));
     }

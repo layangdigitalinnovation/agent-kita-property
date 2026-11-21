@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lupa Kata Sandi — MaxinPro</title>
+    <title>Lupa Kata Sandi — Agent Kita Property</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,7 +12,15 @@
 <body class="font-sans bg-brand-soft min-h-screen flex items-center justify-center px-6">
     <div class="w-full max-w-sm">
         <div class="text-center mb-6">
-            <a href="{{ route('home') }}"><img src="{{ asset('images/logo-cropped.png') }}" alt="MaxinPro" class="h-10 mx-auto"></a>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
+                <img src="{{ asset('images/akp-emblem.png') }}" alt="Agent Kita Property" class="h-10 w-auto object-contain">
+                <div class="flex flex-col text-left leading-none">
+                    <span class="text-[18px] font-black tracking-tight text-[#01276e]">
+                        Agent <span class="text-brand-red font-black">KITA</span> <span class="text-[#01276e]">Property</span>
+                    </span>
+                    <span class="text-[8.5px] font-extrabold uppercase tracking-widest text-[#64748b] mt-0.5">PT. Cipta Kreativitas Persada</span>
+                </div>
+            </a>
         </div>
         <div class="bg-white border border-brand-line rounded-2xl p-7 shadow-card">
             <h1 class="text-brand-navy text-[18px] font-black mb-2">Lupa Kata Sandi</h1>
@@ -27,10 +35,10 @@
                 <label class="block mb-1.5 text-brand-navy text-[12.5px] font-extrabold">Email</label>
                 <input type="email" name="email" value="{{ old('email') }}" required autofocus class="w-full h-[46px] border border-brand-line rounded-[9px] px-3.5 text-[13.5px] mb-2">
                 @error('email') <p class="text-red-600 text-[11.5px] font-bold mb-3">{{ $message }}</p> @enderror
-                <button type="submit" class="w-full h-[46px] rounded-[10px] bg-gradient-to-r from-[#0069ff] to-[#004de7] text-white font-extrabold text-[14px] mt-2">Kirim Tautan Reset</button>
+                <button type="submit" class="w-full h-[46px] rounded-[10px] bg-brand-red hover:bg-brand-red-hover text-white font-extrabold text-[14px] shadow-md shadow-brand-red/25 transition-all mt-2">Kirim Tautan Reset</button>
             </form>
         </div>
-        <p class="text-center mt-5 text-[12px] font-semibold text-brand-muted"><a href="{{ route('login') }}">&larr; Kembali ke login</a></p>
+        <p class="text-center mt-5 text-[12px] font-semibold text-brand-muted"><a href="{{ route('login') }}" class="text-brand-red font-bold hover:underline">&larr; Kembali ke login</a></p>
     </div>
 </body>
 </html>

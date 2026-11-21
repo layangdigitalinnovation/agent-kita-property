@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', ($partnerBank->exists ? 'Edit' : 'Tambah') . ' Bank Rekanan — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', ($partnerBank->exists ? 'Edit' : 'Tambah') . ' Bank Rekanan — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">

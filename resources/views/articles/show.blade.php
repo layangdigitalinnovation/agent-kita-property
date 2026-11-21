@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $article->title . ' — MaxinPro')
+@section('title', $article->title . ' — Agent Kita Property')
 @section('meta_description', $article->excerpt ?: Str::limit(strip_tags($article->body), 155))
 @section('og_type', 'article')
 @section('og_image', $article->cover_image ? asset('storage/' . $article->cover_image) : asset('images/og-default.jpg'))
@@ -15,11 +15,11 @@
     'image' => $article->cover_image ? asset('storage/' . $article->cover_image) : asset('images/placeholder-property.jpg'),
     'datePublished' => $article->published_at?->toIso8601String(),
     'dateModified' => $article->updated_at?->toIso8601String(),
-    'author' => ['@type' => 'Organization', 'name' => 'MaxinPro'],
+    'author' => ['@type' => 'Organization', 'name' => 'Agent Kita Property'],
     'publisher' => [
         '@type' => 'Organization',
-        'name' => 'MaxinPro',
-        'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logo-cropped.png')],
+        'name' => 'Agent Kita Property',
+        'logo' => ['@type' => 'ImageObject', 'url' => asset('images/akp-logo.png')],
     ],
     'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => route('articles.show', $article)],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
@@ -39,7 +39,7 @@
 
 @section('content')
 <article class="max-w-[760px] mx-auto px-8 pt-11">
-    <span class="inline-block px-3 py-1 bg-brand-blue/10 text-brand-blue text-[11px] font-black uppercase rounded-full mb-3">{{ $article->category ?? 'Berita' }}</span>
+    <span class="inline-block px-3 py-1 bg-brand-red/10 text-brand-red text-[11px] font-black uppercase rounded-full mb-3">{{ $article->category ?? 'Berita' }}</span>
     <h1 class="text-brand-navy text-[28px] min-[900px]:text-[34px] leading-[1.25] font-black mt-2 mb-4">{{ $article->title }}</h1>
     
     <div class="flex items-center gap-3 mb-8">
@@ -59,7 +59,7 @@
     @endif
 
     <div class="prose max-w-none text-[#3a455e] text-[15.5px] leading-[1.8] font-medium pb-10 border-b border-brand-line">
-        {!! $article->body !!}
+        {!! Str::markdown($article->body) !!}
     </div>
 
     <!-- Share Section -->
@@ -93,10 +93,10 @@
 .prose ul { list-style-type: disc; padding-left: 1.5em; margin-bottom: 1.25em; }
 .prose ol { list-style-type: decimal; padding-left: 1.5em; margin-bottom: 1.25em; }
 .prose li { margin-bottom: 0.3em; }
-.prose a { color: #3b82f6; text-decoration: underline; font-weight: 700; text-underline-offset: 4px; transition: color 0.2s; }
-.prose a:hover { color: #2563eb; }
+.prose a { color: #dc2626; text-decoration: underline; font-weight: 700; text-underline-offset: 4px; transition: color 0.2s; }
+.prose a:hover { color: #b91c1c; }
 .prose strong { font-weight: 800; color: #0f172a; }
-.prose blockquote { border-left: 4px solid #3b82f6; padding-left: 1.25em; font-style: italic; color: #64748b; margin: 1.5em 0; background: #f8fafc; padding: 1em 1.25em; border-radius: 0 12px 12px 0; }
+.prose blockquote { border-left: 4px solid #dc2626; padding-left: 1.25em; font-style: italic; color: #64748b; margin: 1.5em 0; background: #fef2f2; padding: 1em 1.25em; border-radius: 0 12px 12px 0; }
 .prose img { max-width: 100%; height: auto; border-radius: 16px; margin: 2em 0; box-shadow: 0 4px 20px -2px rgba(0,0,0,0.06); }
 
 /* Share Buttons Custom CSS */

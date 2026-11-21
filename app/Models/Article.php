@@ -20,4 +20,16 @@ class Article extends Model
     {
         return $query->whereNotNull('published_at')->where('published_at', '<=', now());
     }
+
+    public function getCoverImageUrlAttribute(): string
+    {
+        if ($this->cover_image) {
+            if (\Illuminate\Support\Str::startsWith($this->cover_image, ['http://', 'https://'])) {
+                return $this->cover_image;
+            }
+            return asset('storage/' . $this->cover_image);
+        }
+
+        return asset('images/placeholder-property.jpg');
+    }
 }

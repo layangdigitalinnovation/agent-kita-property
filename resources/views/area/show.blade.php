@@ -6,11 +6,11 @@
         : "Properti Dijual di {$area->name}, {$area->city}";
 @endphp
 
-@section('title', $heading . ' — MaxinPro')
+@section('title', $heading . ' — Agent Kita Property')
 @section('meta_description', ($propertyType
     ? "Temukan {$propertyType->name} dijual di {$area->name}, {$area->city}. "
     : "Temukan rumah, apartemen, ruko, dan tanah dijual di {$area->name}, {$area->city}. ")
-    . "{$listings->total()} listing aktif, harga transparan, agen profesional MaxinPro siap membantu.")
+    . "{$listings->total()} listing aktif, harga transparan, agen profesional Agent Kita Property siap membantu.")
 @section('canonical', $propertyType
     ? route('area-landing.show-type', [$area, $propertyType])
     : route('area-landing.show', $area))
@@ -42,17 +42,17 @@
     <h1 class="text-brand-navy text-[26px] min-[900px]:text-[28px] font-black mb-2">{{ $heading }}</h1>
     <p class="text-[#5e6a84] text-[13.5px] font-semibold mb-6 max-w-2xl">
         {{ $listings->total() }} properti aktif ditemukan di {{ $area->name }}, {{ $area->city }}.
-        Semua listing sudah diverifikasi tim MaxinPro dan didampingi agen profesional.
+        Semua listing sudah diverifikasi tim Agent Kita Property dan didampingi agen profesional.
     </p>
 
     <div class="flex items-center gap-2 flex-wrap mb-7">
         <a href="{{ route('area-landing.show', $area) }}"
-           class="h-9 px-4 rounded-full border text-[12px] font-extrabold inline-flex items-center {{ !$propertyType ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-line text-brand-navy' }}">
+           class="h-9 px-4 rounded-full border text-[12px] font-extrabold inline-flex items-center transition-colors {{ !$propertyType ? 'bg-brand-red text-white border-brand-red shadow-sm shadow-brand-red/30' : 'border-brand-line text-brand-navy hover:border-brand-red hover:text-brand-red' }}">
             Semua Tipe
         </a>
         @foreach ($propertyTypes as $type)
             <a href="{{ route('area-landing.show-type', [$area, $type]) }}"
-               class="h-9 px-4 rounded-full border text-[12px] font-extrabold inline-flex items-center {{ $propertyType?->id === $type->id ? 'bg-brand-blue text-white border-brand-blue' : 'border-brand-line text-brand-navy' }}">
+               class="h-9 px-4 rounded-full border text-[12px] font-extrabold inline-flex items-center transition-colors {{ $propertyType?->id === $type->id ? 'bg-brand-red text-white border-brand-red shadow-sm shadow-brand-red/30' : 'border-brand-line text-brand-navy hover:border-brand-red hover:text-brand-red' }}">
                 {{ $type->name }}
             </a>
         @endforeach

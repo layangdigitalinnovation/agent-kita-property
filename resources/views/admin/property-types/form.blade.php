@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', ($propertyType->exists ? 'Edit' : 'Tambah') . ' Tipe Properti — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', ($propertyType->exists ? 'Edit' : 'Tambah') . ' Tipe Properti — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">

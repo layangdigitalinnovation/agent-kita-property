@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Kelola Listing — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Kelola Listing — Agent Kita Property')
 
 @section('content')
 <div class="flex flex-col lg:flex-row justify-between lg:items-center gap-4 mb-6">
@@ -14,6 +14,10 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
             Refresh
         </button>
+        <a href="{{ route('admin.listings.export', request()->all()) }}" class="whitespace-nowrap h-11 px-4 inline-flex items-center gap-2 rounded-lg bg-white border border-brand-line text-brand-navy text-[13px] font-extrabold hover:bg-gray-50">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+            Ekspor data
+        </a>
         <a href="{{ route('admin.listings.trashed') }}" class="whitespace-nowrap h-11 px-4 inline-flex items-center rounded-lg bg-gray-200 text-brand-navy text-[13px] font-extrabold hover:bg-gray-300">
             Sampah
         </a>
@@ -103,8 +107,22 @@
     </table></div>
 </div>
 
-<div class="mt-6">
-    {{ $listings->links() }}
+<div class="mt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-500">Baris per Halaman</span>
+        <select onchange="window.location.href=this.value" class="border border-brand-line rounded-lg text-sm h-9 pl-3 pr-8 focus:ring-brand-blue">
+            <option value="{{ request()->fullUrlWithQuery(['per_page' => 10, 'page' => 1]) }}" {{ request('per_page') == 10 ? 'selected' : '' }}>10</option>
+            <option value="{{ request()->fullUrlWithQuery(['per_page' => 25, 'page' => 1]) }}" {{ request('per_page', 25) == 25 ? 'selected' : '' }}>25</option>
+            <option value="{{ request()->fullUrlWithQuery(['per_page' => 50, 'page' => 1]) }}" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+            <option value="{{ request()->fullUrlWithQuery(['per_page' => 100, 'page' => 1]) }}" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
+        </select>
+        <span class="text-sm text-gray-500 ml-2">
+            {{ $listings->firstItem() ?? 0 }}-{{ $listings->lastItem() ?? 0 }} dari {{ $listings->total() }}
+        </span>
+    </div>
+    <div>
+        {{ $listings->links() }}
+    </div>
 </div>
 @endsection
 

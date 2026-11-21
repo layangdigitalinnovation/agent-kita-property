@@ -21,4 +21,16 @@ class Testimonial extends Model
     {
         return $query->where('is_active', true);
     }
+
+    public function getPhotoUrlAttribute(): string
+    {
+        if ($this->photo_path) {
+            if (\Illuminate\Support\Str::startsWith($this->photo_path, ['http://', 'https://'])) {
+                return $this->photo_path;
+            }
+            return asset('storage/' . $this->photo_path);
+        }
+
+        return asset('images/customer-dewi.jpg');
+    }
 }

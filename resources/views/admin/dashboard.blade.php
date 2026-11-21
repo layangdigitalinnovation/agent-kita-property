@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Dashboard Admin — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Dashboard Admin — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-end mb-8">

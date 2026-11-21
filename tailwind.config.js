@@ -8,13 +8,20 @@ export default {
         extend: {
             colors: {
                 brand: {
-                    blue: '#3b82f6', // Softer vibrant blue
-                    blue2: '#2563eb', // Hover blue
-                    navy: '#0f172a', // Premium dark slate for text/sidebar
+                    red: '#dc2626', // Primary AKP Brand Red
+                    'red-hover': '#b91c1c',
+                    'red-dark': '#991b1b',
+                    'red-light': '#fef2f2',
+                    blue: '#dc2626', // Primary brand accent mapped to red
+                    blue2: '#b91c1c',
+                    primary: '#dc2626',
+                    'primary-hover': '#b91c1c',
+                    navy: '#01276e', // AKP Navy Blue from logo
+                    'navy-dark': '#0a192f',
                     ink: '#1e293b',
                     muted: '#64748b',
                     line: '#e2e8f0',
-                    soft: '#f8fafc', // Softest gray/blue background
+                    soft: '#f8fafc', // Softest gray/red-tint background
                 },
             },
             fontFamily: {

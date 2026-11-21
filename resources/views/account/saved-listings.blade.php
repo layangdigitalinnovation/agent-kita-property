@@ -1,5 +1,5 @@
-@extends('layouts.app')
-@section('title', 'Properti Favorit Saya — MaxinPro')
+﻿@extends('layouts.app')
+@section('title', 'Properti Favorit Saya — Agent Kita Property')
 
 @section('content')
 <div class="max-w-[1280px] mx-auto px-8 pt-10">

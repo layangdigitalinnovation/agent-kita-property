@@ -24,10 +24,10 @@ class TwoFactorWasDisabledNotification extends Notification implements ShouldQue
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage())
-            ->subject('Verifikasi Dua Langkah Telah Dinonaktifkan — MaxinPro')
+            ->subject('Verifikasi Dua Langkah Telah Dinonaktifkan — Agent Kita Property')
             ->greeting('Konfirmasi: 2FA baru saja dinonaktifkan')
             ->line('Verifikasi dua langkah pada akun Anda baru saja dinonaktifkan lewat proses reset darurat.')
-            ->line('Jika ini BUKAN Anda, segera ganti kata sandi akun Anda dan hubungi tim MaxinPro.')
+            ->line('Jika ini BUKAN Anda, segera ganti kata sandi akun Anda dan hubungi tim Agent Kita Property.')
             ->action('Ganti Kata Sandi Sekarang', route('login'));
     }
 }

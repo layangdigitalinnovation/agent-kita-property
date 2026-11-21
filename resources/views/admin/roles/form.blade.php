@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', ($role->exists ? 'Edit' : 'Tambah') . ' Peran (Role) — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', ($role->exists ? 'Edit' : 'Tambah') . ' Peran (Role) — Agent Kita Property')
 
 @section('content')
 <div class="flex justify-between items-center mb-6">

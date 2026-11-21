@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifikasi Email — MaxinPro</title>
+    <title>Verifikasi Email — Agent Kita Property</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,7 +12,15 @@
 <body class="font-sans bg-brand-soft min-h-screen flex items-center justify-center px-6">
     <div class="w-full max-w-sm">
         <div class="text-center mb-6">
-            <a href="{{ route('home') }}"><img src="{{ asset('images/logo-cropped.png') }}" alt="MaxinPro" class="h-10 mx-auto"></a>
+            <a href="{{ route('home') }}" class="inline-flex items-center gap-3 group">
+                <img src="{{ asset('images/akp-emblem.png') }}" alt="Agent Kita Property" class="h-10 w-auto object-contain">
+                <div class="flex flex-col text-left leading-none">
+                    <span class="text-[18px] font-black tracking-tight text-[#01276e]">
+                        Agent <span class="text-brand-red font-black">KITA</span> <span class="text-[#01276e]">Property</span>
+                    </span>
+                    <span class="text-[8.5px] font-extrabold uppercase tracking-widest text-[#64748b] mt-0.5">PT. Cipta Kreativitas Persada</span>
+                </div>
+            </a>
         </div>
         <div class="bg-white border border-brand-line rounded-2xl p-7 shadow-card text-center">
             <h1 class="text-brand-navy text-[18px] font-black mb-2">Verifikasi Email Anda</h1>
@@ -26,7 +34,7 @@
 
             <form action="{{ route('verification.send') }}" method="POST" class="mb-3">
                 @csrf
-                <button type="submit" class="w-full h-[46px] rounded-[10px] bg-gradient-to-r from-[#0069ff] to-[#004de7] text-white font-extrabold text-[14px]">
+                <button type="submit" class="w-full h-[46px] rounded-[10px] bg-brand-red hover:bg-brand-red-hover text-white font-extrabold text-[14px] shadow-md shadow-brand-red/25 transition-all">
                     Kirim Ulang Email Verifikasi
                 </button>
             </form>

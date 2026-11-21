@@ -1,5 +1,5 @@
-@extends('backend.layout')
-@section('title', 'Dashboard Agen — MaxinPro')
+﻿@extends('backend.layout')
+@section('title', 'Dashboard Agen — Agent Kita Property')
 
 @section('content')
 <h1 class="text-brand-navy text-[22px] font-black mb-6">Halo, {{ $agent->name }} 👋</h1>

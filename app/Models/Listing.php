@@ -93,4 +93,25 @@ class Listing extends Model
     {
         return 'Rp ' . number_format($this->price, 0, ',', '.');
     }
+
+    public function getPrimaryImageUrlAttribute(): string
+    {
+        if ($this->cover_image) {
+            if (\Illuminate\Support\Str::startsWith($this->cover_image, ['http://', 'https://'])) {
+                return $this->cover_image;
+            }
+            return asset('storage/' . $this->cover_image);
+        }
+
+        if ($this->relationLoaded('images') && $this->images->isNotEmpty()) {
+            return asset('storage/' . $this->images->first()->image_path);
+        }
+
+        return asset('images/placeholder-property.jpg');
+    }
+
+    public function getLandSizeAttribute(): ?int
+    {
+        return $this->land_area;
+    }
 }

@@ -25,9 +25,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $admin = User::create([
-            'name' => 'Admin MaxinPro',
-            'email' => 'admin@maxinpro.com',
-            'password' => bcrypt('ChangeThisPassword123!'),
+            'name' => 'Admin Agent Kita Property',
+            'email' => 'admin@akp.com',
+            'password' => bcrypt('admin123'),
             'email_verified_at' => now(),
         ]);
         $admin->assignRole('admin');
@@ -52,9 +52,9 @@ class DatabaseSeeder extends Seeder
         ]));
 
         $agents = collect([
-            ['name' => 'Dedi Kurniawan', 'email' => 'dedi.agent@maxinpro.com'],
-            ['name' => 'Sari Wulandari', 'email' => 'sari.agent@maxinpro.com'],
-            ['name' => 'Budi Santoso', 'email' => 'budi.agent@maxinpro.com'],
+            ['name' => 'Dedi Kurniawan', 'email' => 'dedi.agent@agentkitaproperty.com'],
+            ['name' => 'Sari Wulandari', 'email' => 'sari.agent@agentkitaproperty.com'],
+            ['name' => 'Budi Santoso', 'email' => 'budi.agent@agentkitaproperty.com'],
         ])->map(function ($a) {
             $user = User::create([
                 'name' => $a['name'],
@@ -68,7 +68,7 @@ class DatabaseSeeder extends Seeder
                 'user_id' => $user->id,
                 'name' => $a['name'],
                 'email' => $a['email'],
-                'whatsapp' => '6281112345678',
+                'whatsapp' => '6289680781999',
                 'is_active' => true,
             ]);
         });
@@ -143,30 +143,18 @@ class DatabaseSeeder extends Seeder
         }
 
         Testimonial::insert([
-            ['name' => 'Andi Prasetyo', 'city' => 'Tangerang Selatan', 'rating' => 5, 'quote' => 'Proses jual rumah saya di MaxinPro sangat cepat dan transparan.', 'is_active' => 1, 'created_at' => now(), 'updated_at' => now()],
+            ['name' => 'Andi Prasetyo', 'city' => 'Tangerang Selatan', 'rating' => 5, 'quote' => 'Proses jual rumah saya di Agent Kita Property sangat cepat dan transparan.', 'is_active' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Rina Kartika', 'city' => 'Jakarta Selatan', 'rating' => 5, 'quote' => 'Agennya sangat responsif dan membantu dari awal sampai akad.', 'is_active' => 1, 'created_at' => now(), 'updated_at' => now()],
             ['name' => 'Fajar Nugroho', 'city' => 'Bintaro', 'rating' => 4, 'quote' => 'Simulasi KPR di website ini memudahkan saya menentukan budget.', 'is_active' => 1, 'created_at' => now(), 'updated_at' => now()],
         ]);
 
-        Article::insert([
-            [
-                'title' => 'Tips Memilih Rumah Pertama di Tangerang',
-                'slug' => 'tips-memilih-rumah-pertama-di-tangerang',
-                'category' => 'Tips',
-                'excerpt' => 'Panduan singkat sebelum membeli rumah pertama Anda.',
-                'body' => "Ini adalah contoh isi artikel. Ganti dengan konten asli sebelum production.\n\nPertimbangkan lokasi, akses transportasi, dan legalitas dokumen.",
-                'published_at' => now()->subDays(2),
-                'created_at' => now(), 'updated_at' => now(),
-            ],
-            [
-                'title' => 'Simulasi KPR: Yang Perlu Diperhatikan',
-                'slug' => 'simulasi-kpr-yang-perlu-diperhatikan',
-                'category' => 'KPR',
-                'excerpt' => 'Memahami suku bunga dan tenor sebelum mengajukan KPR.',
-                'body' => 'Ini adalah contoh isi artikel. Ganti dengan konten asli sebelum production.',
-                'published_at' => now()->subDays(5),
-                'created_at' => now(), 'updated_at' => now(),
-            ],
-        ]);
+        $this->call(ArticleSeeder::class);
+
+        \App\Models\Setting::updateOrCreate(['key' => 'whatsapp_number'], ['value' => '0896-8078-1999']);
+        \App\Models\Setting::updateOrCreate(['key' => 'contact_email'], ['value' => 'ciptakreativitaspersada@gmail.com']);
+        \App\Models\Setting::updateOrCreate(['key' => 'office_address'], ['value' => "PT. Cipta kreativitas persada\nJl. Raya amd babakan pocis no. 2, Rt. 003/001\nKel. Bakti kaya, kec. Setu, tangerang selatan"]);
+        \App\Models\Setting::updateOrCreate(['key' => 'office_phone'], ['value' => '0896-8078-1999']);
+        \App\Models\Setting::updateOrCreate(['key' => 'company_name'], ['value' => 'PT. Cipta kreativitas persada']);
+        \App\Models\Setting::updateOrCreate(['key' => 'brand_name'], ['value' => 'Agent Kita Property']);
     }
 }

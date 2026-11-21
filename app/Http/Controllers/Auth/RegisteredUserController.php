@@ -42,6 +42,6 @@ class RegisteredUserController extends Controller
         $user->sendEmailVerificationNotification();
         Auth::login($user);
 
-        return redirect()->route('home')->with('success', 'Selamat datang di MaxinPro, ' . $user->name . '! Cek email Anda untuk verifikasi akun.');
+        return redirect()->route('home')->with('success', 'Selamat datang di Agent Kita Property, ' . $user->name . '! Cek email Anda untuk verifikasi akun.');
     }
 }

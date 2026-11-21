@@ -1,22 +1,22 @@
 @extends('layouts.app')
 
-@section('title', 'Kalkulator KPR — MaxinPro')
-@section('meta_description', 'Hitung estimasi cicilan KPR bulanan secara gratis. Lihat syarat pengajuan lengkap dan daftar bank rekanan MaxinPro sebelum mengajukan kredit rumah.')
+@section('title', 'Kalkulator KPR — Agent Kita Property')
+@section('meta_description', 'Hitung estimasi cicilan KPR bulanan secara gratis. Lihat syarat pengajuan lengkap dan daftar bank rekanan Agent Kita Property sebelum mengajukan kredit rumah.')
 
 @section('content')
 <!-- Hero Section -->
 <section class="relative bg-gradient-to-b from-brand-soft to-white pt-16 pb-12 overflow-hidden">
     <!-- Decorative Background Shapes -->
-    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-blue/5 blur-3xl pointer-events-none"></div>
-    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-indigo-500/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-red/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-rose-500/5 blur-3xl pointer-events-none"></div>
 
     <div class="max-w-[1280px] mx-auto px-8 relative text-center">
-        <span class="inline-block px-4 py-1.5 rounded-full bg-brand-blue/10 text-brand-blue font-extrabold text-[12px] uppercase tracking-wider mb-4 shadow-sm border border-brand-blue/20">Kalkulator Finansial</span>
+        <span class="inline-block px-4 py-1.5 rounded-full bg-brand-red/10 text-brand-red font-extrabold text-[12px] uppercase tracking-wider mb-4 shadow-sm border border-brand-red/20">Kalkulator Finansial</span>
         <h1 class="text-brand-navy text-[32px] min-[900px]:text-[44px] font-black mb-4 tracking-tight leading-tight">
-            Simulasikan Cicilan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-purple-600">KPR Anda</span>
+            Simulasikan Cicilan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red to-rose-600">KPR Anda</span>
         </h1>
         <p class="text-brand-muted text-[16px] font-medium max-w-2xl mx-auto leading-relaxed">
-            Hitung estimasi cicilan bulanan dengan mudah dan akurat sebelum mengajukan KPR melalui ratusan bank rekanan terpercaya MaxinPro.
+            Hitung estimasi cicilan bulanan dengan mudah dan akurat sebelum mengajukan KPR melalui bank rekanan terpercaya Agent Kita Property.
         </p>
     </div>
 </section>
