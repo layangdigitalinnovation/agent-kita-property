@@ -156,5 +156,10 @@ class DatabaseSeeder extends Seeder
         \App\Models\Setting::updateOrCreate(['key' => 'office_phone'], ['value' => '0896-8078-1999']);
         \App\Models\Setting::updateOrCreate(['key' => 'company_name'], ['value' => 'PT. Cipta kreativitas persada']);
         \App\Models\Setting::updateOrCreate(['key' => 'brand_name'], ['value' => 'Agent Kita Property']);
+        \App\Models\Setting::updateOrCreate(['key' => 'facebook_url'], ['value' => 'https://facebook.com/agentkitaproperty']);
+        \App\Models\Setting::updateOrCreate(['key' => 'instagram_url'], ['value' => 'https://instagram.com/agentkitaproperty']);
+        \App\Models\Setting::updateOrCreate(['key' => 'tiktok_url'], ['value' => 'https://tiktok.com/@agentkitaproperty']);
+        \App\Models\Setting::updateOrCreate(['key' => 'twitter_url'], ['value' => 'https://twitter.com/agentkitaproperty']);
+        \App\Models\Setting::updateOrCreate(['key' => 'youtube_url'], ['value' => 'https://youtube.com/@agentkitaproperty']);
     }
 }
