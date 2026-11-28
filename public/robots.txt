@@ -19,4 +19,4 @@ Disallow: /*?bedrooms=
 
 Allow: /
 
-Sitemap: https://maxinpro.com/sitemap.xml
+Sitemap: https://agentkitaproperty.com/sitemap.xml

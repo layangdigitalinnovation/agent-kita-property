@@ -48,7 +48,7 @@ Jalankan urut dari atas ke bawah setelah menarik/mengganti kode ke versi ini.
 ### Sekali saja (setup awal proyek)
 - [ ] `composer create-project laravel/laravel` lalu salin isi overlay ini (lihat Bab 1)
 - [ ] `composer install` && `npm install`
-- [ ] Salin `.env.example` → `.env`, isi `DB_*`, `MAIL_*`, `APP_URL=https://maxinpro.com`
+- [ ] Salin `.env.example` → `.env`, isi `DB_*`, `MAIL_*`, `APP_URL=https://agentkitaproperty.com`
 - [ ] `php artisan key:generate`
 - [ ] Daftarkan middleware alias `role` di `bootstrap/app.php` (lihat Bab 6) — **tanpa ini situs tidak akan jalan sama sekali**
 - [ ] (Opsional) Tambahkan blok `recaptcha` di `config/services.php` (lihat Bab 7)
@@ -80,14 +80,14 @@ Detail & alasan teknis tiap poin ada di bab-bab di bawah ini.
 
 ```bash
 # 1. Buat proyek Laravel 11 baru
-composer create-project laravel/laravel maxinpro-app "11.*"
-cd maxinpro-app
+composer create-project laravel/laravel agentkitaproperty-app "11.*"
+cd agentkitaproperty-app
 
 # 2. Salin/timpa seluruh isi overlay ini ke dalam folder proyek
 #    (app/, database/, resources/, routes/web.php, public/images, public/favicon.png,
 #     composer.json, .env.example, Dockerfile, docker-compose.yml, docker/, tests/, .github/)
-cp -r ../maxinpro-overlay/{app,database,resources,routes,public,tests,.github} .
-cp ../maxinpro-overlay/{composer.json,.env.example,Dockerfile,docker-compose.yml,.dockerignore,tailwind.config.js,postcss.config.js,vite.config.js} .
+cp -r ../agentkitaproperty-overlay/{app,database,resources,routes,public,tests,.github} .
+cp ../agentkitaproperty-overlay/{composer.json,.env.example,Dockerfile,docker-compose.yml,.dockerignore,tailwind.config.js,postcss.config.js,vite.config.js} .
 
 # 3. Install dependencies
 composer install
@@ -113,7 +113,7 @@ php artisan serve
 
 Buka `http://127.0.0.1:8000`.
 
-**Akun admin contoh (seeder):** `admin@maxinpro.com` / `ChangeThisPassword123!`
+**Akun admin contoh (seeder):** `admin@akp.com` / `admin123`
 — **wajib diganti** sebelum production (belum ada halaman login di fase ini;
 password hash sudah dibuat sebagai fondasi untuk auth admin di fase berikutnya).
 
@@ -142,7 +142,7 @@ Website tersedia di `http://localhost`. Stack terdiri dari: `app` (PHP-FPM 8.3),
 - [ ] HTTPS aktif (Let's Encrypt via certbot, atau SSL dari provider hosting) + `SESSION_SECURE_COOKIE=true`
 - [ ] Jalankan `php artisan config:cache route:cache view:cache` setelah setiap deploy
 - [ ] Backup database terjadwal (mysqldump harian minimum) + backup folder `storage/app/public`
-- [ ] Nomor WhatsApp (`https://wa.me/6281112345678`) di semua view diganti ke nomor resmi MaxinPro
+- [ ] Nomor WhatsApp (`https://wa.me/6289680781999`) di semua view diganti ke nomor resmi Agent Kita Property
 - [ ] Endpoint `/up` dipantau oleh uptime monitor (UptimeRobot/BetterStack/dst.)
 - [ ] Rate limit `titip-properti.store` (`throttle:5,1`) dan pertimbangkan tambah CAPTCHA (hCaptcha/Turnstile) jika terjadi spam
 
@@ -154,8 +154,8 @@ Website tersedia di `http://localhost`. Stack terdiri dari: `app` (PHP-FPM 8.3),
 | **Laravel Forge + VPS** | Kalau tim ingin zero-devops (Forge urus Nginx/PHP/deploy/SSL otomatis) |
 | **Railway / Render** | Paling cepat untuk staging/demo, kurang ideal untuk kontrol biaya jangka panjang |
 
-Untuk `maxinpro.com`: arahkan A record domain ke IP VPS/load balancer, lalu jalankan
-`certbot --nginx -d maxinpro.com -d www.maxinpro.com` (jika tidak pakai Docker nginx bawaan)
+Untuk `agentkitaproperty.com`: arahkan A record domain ke IP VPS/load balancer, lalu jalankan
+`certbot --nginx -d agentkitaproperty.com -d www.agentkitaproperty.com` (jika tidak pakai Docker nginx bawaan)
 atau gunakan reverse proxy seperti Caddy/Traefik yang otomatis mengurus TLS.
 
 ## 5. Keamanan yang Sudah Diterapkan
@@ -206,10 +206,10 @@ password setelah login pertama — fitur ganti password ada di daftar Fase 3).
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@maxinpro.com` | `ChangeThisPassword123!` |
-| Agen | `dedi.agent@maxinpro.com` | `ChangeThisPassword123!` |
-| Agen | `sari.agent@maxinpro.com` | `ChangeThisPassword123!` |
-| Agen | `budi.agent@maxinpro.com` | `ChangeThisPassword123!` |
+| Admin | `admin@akp.com` | `admin123` |
+| Agen | `dedi.agent@agentkitaproperty.com` | `ChangeThisPassword123!` |
+| Agen | `sari.agent@agentkitaproperty.com` | `ChangeThisPassword123!` |
+| Agen | `budi.agent@agentkitaproperty.com` | `ChangeThisPassword123!` |
 
 **Wajib diganti sebelum production.**
 
@@ -297,7 +297,7 @@ Hasil audit + perbaikan SEO menyeluruh (Juli 2026).
 ### On-page SEO
 
 - **Meta description unik** di setiap halaman (sebelumnya 8 dari 10 halaman memakai deskripsi generik yang sama — penalti duplicate description)
-- **Judul halaman deskriptif berbasis kata kunci**, mis. detail listing jadi `"{judul} — {area} | MaxinPro"`, bukan sekadar nama properti
+- **Judul halaman deskriptif berbasis kata kunci**, mis. detail listing jadi `"{judul} — {area} | Agent Kita Property"`, bukan sekadar nama properti
 - **Tepat satu `<h1>` per halaman** (sudah diverifikasi otomatis di seluruh 10 halaman publik)
 - **Semua `<img>` punya `alt`** (sudah diverifikasi otomatis)
 - **`<time datetime>`** semantik untuk tanggal artikel
@@ -308,9 +308,9 @@ Hasil audit + perbaikan SEO menyeluruh (Juli 2026).
 ### Yang WAJIB kamu lakukan sendiri sebelum launch
 
 1. **Ganti `public/images/og-default.jpg`** — saat ini masih placeholder polos. Buat banner 1200×630 asli dengan logo + tagline.
-2. **Set `APP_URL=https://maxinpro.com`** di `.env` — semua canonical, OG URL, dan sitemap dibangun dari sini. Kalau salah, seluruh SEO ikut salah.
-3. **Daftarkan sitemap** di Google Search Console (`https://maxinpro.com/sitemap.xml`) dan Bing Webmaster Tools.
-4. **Ganti nomor telepon & alamat** di JSON-LD `RealEstateAgent` (`resources/views/layouts/app.blade.php`) dengan data resmi MaxinPro — data palsu di structured data bisa kena penalti.
+2. **Set `APP_URL=https://agentkitaproperty.com`** di `.env` — semua canonical, OG URL, dan sitemap dibangun dari sini. Kalau salah, seluruh SEO ikut salah.
+3. **Daftarkan sitemap** di Google Search Console (`https://agentkitaproperty.com/sitemap.xml`) dan Bing Webmaster Tools.
+4. **Ganti nomor telepon & alamat** di JSON-LD `RealEstateAgent` (`resources/views/layouts/app.blade.php`) dengan data resmi Agent Kita Property — data palsu di structured data bisa kena penalti.
 5. **Isi deskripsi asli** untuk setiap listing/project. Deskripsi kosong membuat meta description jatuh ke teks generik hasil generate — lemah untuk ranking.
 6. **Validasi structured data** di https://search.google.com/test/rich-results setelah live.
 7. **Pasang HTTPS + redirect www → non-www** (atau sebaliknya) agar tidak ada dua versi situs yang bersaing.

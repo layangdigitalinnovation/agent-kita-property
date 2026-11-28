@@ -10,7 +10,7 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
-    networks: [maxinpro]
+    networks: [akp-network]
 
   nginx:
     image: nginx:1.27-alpine
@@ -22,7 +22,7 @@ services:
       - ./public:/var/www/html/public:ro
       - storage_data:/var/www/html/storage:ro
     depends_on: [app]
-    networks: [maxinpro]
+    networks: [akp-network]
 
   mysql:
     image: mysql:8.4
@@ -39,7 +39,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-    networks: [maxinpro]
+    networks: [akp-network]
 
   queue:
     build:
@@ -53,10 +53,10 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
-    networks: [maxinpro]
+    networks: [akp-network]
 
 networks:
-  maxinpro:
+  akp-network:
 
 volumes:
   mysql_data:

@@ -1,7 +1,7 @@
 {
-    "name": "maxinpro/website",
+    "name": "layang/agentkitaproperty",
     "type": "project",
-    "description": "MaxinPro — property marketplace website (Laravel + MySQL).",
+    "description": "Agent Kita Property — property marketplace website (Laravel + MySQL).",
     "keywords": ["laravel", "property", "real-estate"],
     "license": "proprietary",
     "require": {

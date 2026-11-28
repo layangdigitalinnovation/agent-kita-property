@@ -117,7 +117,7 @@
 <section class="max-w-[1280px] mx-auto px-8 mt-20">
     <div class="text-center mb-10">
         <span class="inline-block px-3 py-1 bg-brand-soft text-brand-blue font-extrabold text-[11px] uppercase tracking-wider rounded-lg mb-3">Mitra Kami</span>
-        <h2 class="text-brand-navy text-[24px] font-black mb-2">Bank Rekanan MaxinPro</h2>
+        <h2 class="text-brand-navy text-[24px] font-black mb-2">Bank Rekanan Agent KITA Property</h2>
         <p class="text-brand-muted text-[14px] font-medium max-w-lg mx-auto">Kami bekerja sama dengan berbagai bank terkemuka di Indonesia untuk memastikan proses pengajuan KPR Anda mudah, cepat, dan tanpa biaya siluman.</p>
     </div>
     

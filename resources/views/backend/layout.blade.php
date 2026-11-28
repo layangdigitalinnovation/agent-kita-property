@@ -202,7 +202,7 @@
                     <button id="open-sidebar-btn" class="w-10 h-10 rounded-lg bg-brand-soft text-brand-navy flex items-center justify-center hover:bg-brand-line transition-colors">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                     </button>
-                    <img src="{{ asset('images/logo-cropped.png') }}" alt="MaxinPro" class="h-5 object-contain">
+                    <img src="{{ asset('images/akp-logo-horizontal.png') }}" alt="Agent KITA Property" class="h-6 object-contain">
                 </div>
                 <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-blue to-purple-500 flex items-center justify-center text-white font-black text-xs shadow-md">
                     {{ substr($user->name, 0, 1) }}
