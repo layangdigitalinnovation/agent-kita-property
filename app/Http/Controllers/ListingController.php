@@ -10,9 +10,10 @@ class ListingController extends Controller
 {
     public function index(Request $request)
     {
-        if ($request->has('type') && is_array($request->type)) {
+        if ($request->has('type')) {
+            $types = is_array($request->type) ? $request->type : [$request->type];
             $request->merge([
-                'type' => array_filter($request->type, fn($val) => $val !== null && $val !== '')
+                'type' => array_values(array_filter($types, fn($val) => $val !== null && $val !== ''))
             ]);
         }
 
@@ -86,7 +87,7 @@ class ListingController extends Controller
         };
 
         $listings = $query->paginate(9)->withQueryString();
-        $propertyTypes = PropertyType::all();
+        $propertyTypes = PropertyType::withCount(['listings' => fn ($q) => $q->active()])->orderBy('name')->get();
         $savedIds = auth()->check() ? auth()->user()->savedListings()->pluck('listing_id')->all() : [];
 
         return view('listings.index', compact('listings', 'propertyTypes', 'savedIds'));
