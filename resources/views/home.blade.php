@@ -290,9 +290,14 @@
                         <h3 class="text-brand-navy font-black text-[20px] leading-snug mb-2 group-hover:text-brand-red transition-colors">
                             <a href="{{ route('projects.show', $project->slug) }}">{{ $project->name }}</a>
                         </h3>
-                        <p class="text-gray-500 text-[13px] font-medium leading-relaxed mb-4 line-clamp-2">
-                            {{ $project->description }}
-                        </p>
+                        @php
+                            $cleanProjectDesc = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(str_replace(['</p>', '<br>', '<br/>', '<br />', '</li>'], ' ', $project->description ?? '')), ENT_QUOTES, 'UTF-8')));
+                        @endphp
+                        @if ($cleanProjectDesc !== '')
+                            <p class="text-gray-500 text-[13px] font-medium leading-relaxed mb-4 line-clamp-2">
+                                {{ $cleanProjectDesc }}
+                            </p>
+                        @endif
                         @if ($project->price_from)
                             <div class="text-[11.5px] font-bold text-gray-400">Mulai dari</div>
                             <div class="text-brand-red font-black text-[18px] mb-4">
