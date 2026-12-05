@@ -45,8 +45,7 @@
 <section class="max-w-[1280px] mx-auto px-8 mt-4">
     <h1 class="text-brand-navy text-[26px] min-[900px]:text-[28px] font-black mb-2">{{ $heading }}</h1>
     <p class="text-[#5e6a84] text-[13.5px] font-semibold mb-6 max-w-2xl">
-        {{ $listings->total() }} properti aktif ditemukan di {{ $area->name }}, {{ $area->city }}.
-        Semua listing sudah diverifikasi tim Agent Kita Property dan didampingi agen profesional.
+        {{ \App\Support\AreaIntro::text($area, $propertyType) }}
     </p>
 
     <div class="flex items-center gap-2 flex-wrap mb-7">

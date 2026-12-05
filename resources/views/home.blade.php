@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'AKP | KITA Property — Ruang Baru. Cerita Baru. Bersama KITA.')
-@section('meta_description', 'Temukan rumah, investasi, dan ruang usaha pilihan bersama KITA Property, mitra properti terpercaya untuk kebutuhan Anda.')
+@section('title', 'Rumah Dijual di Tangerang Selatan & Bogor | KITA Property')
+@section('meta_description', 'Cari rumah dijual di Serpong, Pamulang, Ciputat, dan Bogor. Lihat listing, project perumahan baru, dan simulasi KPR bersama KITA Property.')
 
 @section('content')
 
@@ -31,6 +31,7 @@
                     Ruang baru.<br>
                     Cerita baru.<br>
                     Bersama <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-red via-rose-600 to-red-500">KITA.</span>
+                    <span class="block text-[18px] mt-4 text-brand-red font-bold leading-snug tracking-tight">Rumah dijual di Tangerang Selatan &amp; Bogor</span>
                 </h1>
 
                 <!-- Subheadline -->

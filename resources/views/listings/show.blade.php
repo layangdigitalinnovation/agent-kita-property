@@ -42,7 +42,7 @@
         @if ($listing->images->isNotEmpty())
             <div class="grid grid-cols-4 gap-3 mb-6">
                 @foreach ($listing->images as $img)
-                    <img loading="lazy" decoding="async" src="{{ asset('storage/'.$img->path) }}" alt="" class="rounded-lg aspect-square object-cover cursor-pointer hover:opacity-90 transition-opacity lightbox-trigger">
+                    <img loading="lazy" decoding="async" src="{{ asset('storage/'.$img->path) }}" alt="Foto {{ $loop->iteration + 1 }} – {{ $listing->title }}{{ $listing->area ? ', ' . \Illuminate\Support\Str::title(\Illuminate\Support\Str::lower($listing->area->name)) : '' }}" class="rounded-lg aspect-square object-cover cursor-pointer hover:opacity-90 transition-opacity lightbox-trigger">
                 @endforeach
             </div>
         @endif

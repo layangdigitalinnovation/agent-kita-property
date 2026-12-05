@@ -10,6 +10,9 @@
         $seoDescription = trim($__env->yieldContent('meta_description', 'Agent Kita Property (PT. Cipta kreativitas persada) adalah platform properti terpercaya untuk jual, beli, titip properti, project baru, dan simulasi KPR di kawasan Jabodetabek.'));
         // Canonical defaults to the current path WITHOUT query strings, so filtered
         // and paginated variants don't compete with each other as duplicate content.
+        // The short @section(name, value) form already HTML-escapes, so decode
+        // once here to avoid printing "&amp;" in titles.
+        $seoTitle = html_entity_decode($seoTitle, ENT_QUOTES | ENT_HTML5, "UTF-8");
         // Descriptions can come from rich-text fields that store HTML entities
         // (sometimes double-encoded, e.g. "&amp;nbsp;"). Decode until stable,
         // strip tags, collapse whitespace, and trim to snippet length.

@@ -49,8 +49,8 @@ Route::post('/listing/{listing}/save', [SavedListingController::class, 'toggle']
     ->name('listings.toggle-save');
 
 // SEO landing pages per area (and area+type) — see Fase 3/4 SEO notes.
-Route::get('/properti/{area:slug}', [AreaLandingController::class, 'show'])->name('area-landing.show');
-Route::get('/properti/{area:slug}/{propertyType:slug}', [AreaLandingController::class, 'showType'])->withoutScopedBindings()->name('area-landing.show-type');
+Route::get('/properti/{area:slug}', [AreaLandingController::class, 'show'])->missing(fn (\Illuminate\Http\Request $r) => \App\Support\LegacySlugs::redirect($r))->name('area-landing.show');
+Route::get('/properti/{area:slug}/{propertyType:slug}', [AreaLandingController::class, 'showType'])->withoutScopedBindings()->missing(fn (\Illuminate\Http\Request $r) => \App\Support\LegacySlugs::redirect($r))->name('area-landing.show-type');
 
 Route::get('/project', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/project/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');

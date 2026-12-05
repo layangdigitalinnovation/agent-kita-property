@@ -24,7 +24,12 @@ class AreaController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
-        $data['slug'] = Str::slug($data['name']) . '-' . Str::random(4);
+        $base = Str::slug($data['name']);
+        $slug = $base;
+        for ($i = 2; Area::where('slug', $slug)->exists(); $i++) {
+            $slug = $base . '-' . $i;
+        }
+        $data['slug'] = $slug;
 
         if ($request->hasFile('image_path')) {
             $data['image_path'] = $request->file('image_path')->store('areas', 'public');
