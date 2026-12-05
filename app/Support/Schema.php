@@ -36,6 +36,7 @@ class Schema
                         'addressRegion' => 'Banten',
                         'addressCountry' => 'ID',
                     ],
+                    'openingHours' => 'Mo-Su 08:00-20:00',
                     'areaServed' => ['Jakarta', 'Tangerang', 'Tangerang Selatan', 'Bekasi', 'Depok', 'Bogor'],
                     'sameAs' => array_values(array_filter(array_map(
                         fn ($key) => setting($key),

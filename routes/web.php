@@ -69,6 +69,7 @@ Route::get('/artikel/{article:slug}', [ArticleController::class, 'show'])->name(
 
 // Dynamic XML sitemap for search engines (referenced from public/robots.txt)
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
+Route::get('/llms.txt', [\App\Http\Controllers\LlmsController::class, 'index'])->name('llms');
 
 // Simple health check endpoint for deployment/uptime monitoring
 Route::get('/up', fn () => response()->json(['status' => 'ok']))->name('health');

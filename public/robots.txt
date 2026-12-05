@@ -1,4 +1,15 @@
 User-agent: *
+# AI search and assistant crawlers share the same rules (GEO).
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
 
 # Internal panels and personal account pages must never be indexed.
 Disallow: /admin
@@ -20,3 +31,4 @@ Disallow: /*?bedrooms=
 Allow: /
 
 Sitemap: https://agentkitaproperty.com/sitemap.xml
+# Summary for AI assistants: https://agentkitaproperty.com/llms.txt
