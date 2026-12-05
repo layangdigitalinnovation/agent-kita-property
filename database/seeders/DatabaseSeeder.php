@@ -152,7 +152,7 @@ class DatabaseSeeder extends Seeder
 
         \App\Models\Setting::updateOrCreate(['key' => 'whatsapp_number'], ['value' => '0896-8078-1999']);
         \App\Models\Setting::updateOrCreate(['key' => 'contact_email'], ['value' => 'ciptakreativitaspersada@gmail.com']);
-        \App\Models\Setting::updateOrCreate(['key' => 'office_address'], ['value' => "PT. Cipta kreativitas persada\nJl. Raya amd babakan pocis no. 2, Rt. 003/001\nKel. Bakti kaya, kec. Setu, tangerang selatan"]);
+        \App\Models\Setting::updateOrCreate(['key' => 'office_address'], ['value' => "PT. Cipta kreativitas persada\nJl. Raya amd babakan pocis no. 2, Rt. 003/001\nKel. Bakti Jaya, kec. Setu, tangerang selatan"]);
         \App\Models\Setting::updateOrCreate(['key' => 'office_phone'], ['value' => '0896-8078-1999']);
         \App\Models\Setting::updateOrCreate(['key' => 'company_name'], ['value' => 'PT. Cipta kreativitas persada']);
         \App\Models\Setting::updateOrCreate(['key' => 'brand_name'], ['value' => 'Agent Kita Property']);

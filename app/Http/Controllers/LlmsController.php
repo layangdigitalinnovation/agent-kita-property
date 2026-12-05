@@ -27,7 +27,7 @@ class LlmsController extends Controller
             '## Informasi perusahaan',
             '',
             '- Nama legal: PT. Cipta kreativitas persada',
-            '- Alamat kantor: Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti kaya, Kec. Setu, Tangerang Selatan, Banten',
+            '- Alamat kantor: Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti Jaya, Kec. Setu, Tangerang Selatan, Banten',
             "- Telepon / WhatsApp: {$phone}",
             "- Email: {$email}",
             '- Jam operasional: Senin - Minggu, 08.00 - 20.00 WIB',

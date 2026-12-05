@@ -93,7 +93,7 @@
                 <div>
                     <div class="text-[11.5px] font-extrabold uppercase tracking-wider text-white/50 mb-1.5">Alamat Kantor</div>
                     <p class="text-[13.5px] text-white/90 leading-relaxed font-semibold">
-                        Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti kaya, kec. Setu, tangerang selatan
+                        Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti Jaya, kec. Setu, tangerang selatan
                     </p>
                 </div>
                 <div>
