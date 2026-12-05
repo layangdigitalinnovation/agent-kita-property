@@ -17,16 +17,16 @@
 
 @push('schema')
 <script type="application/ld+json">
-@json([
+{!! json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'BreadcrumbList',
-    'itemListElement' => array_filter([
+    'itemListElement' => array_values(array_filter([
         ['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => route('home')],
         ['@type' => 'ListItem', 'position' => 2, 'name' => 'Listing', 'item' => route('listings.index')],
         ['@type' => 'ListItem', 'position' => 3, 'name' => $area->name, 'item' => route('area-landing.show', $area)],
         $propertyType ? ['@type' => 'ListItem', 'position' => 4, 'name' => $propertyType->name, 'item' => route('area-landing.show-type', [$area, $propertyType])] : null,
-    ]),
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+    ])),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
 </script>
 @endpush
 

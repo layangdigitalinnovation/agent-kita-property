@@ -10,6 +10,18 @@
         $seoDescription = trim($__env->yieldContent('meta_description', 'Agent Kita Property (PT. Cipta kreativitas persada) adalah platform properti terpercaya untuk jual, beli, titip properti, project baru, dan simulasi KPR di kawasan Jabodetabek.'));
         // Canonical defaults to the current path WITHOUT query strings, so filtered
         // and paginated variants don't compete with each other as duplicate content.
+        // Descriptions can come from rich-text fields that store HTML entities
+        // (sometimes double-encoded, e.g. "&amp;nbsp;"). Decode until stable,
+        // strip tags, collapse whitespace, and trim to snippet length.
+        $seoDescription = (function ($text) {
+            for ($i = 0; $i < 3; $i++) {
+                $decoded = html_entity_decode($text, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                if ($decoded === $text) break;
+                $text = $decoded;
+            }
+            $text = preg_replace('/[\s\x{00A0}]+/u', ' ', str_replace('*', '', strip_tags($text)));
+            return \Illuminate\Support\Str::limit(trim($text), 160);
+        })($seoDescription);
         $seoCanonical = trim($__env->yieldContent('canonical', url()->current()));
         $seoImage = trim($__env->yieldContent('og_image', asset('images/akp-logo.png')));
         $seoType = trim($__env->yieldContent('og_type', 'website'));
@@ -70,6 +82,7 @@
 
     {{-- Page-specific structured data (breadcrumbs, listings, articles) --}}
     @stack('schema')
+    @stack('styles')
 
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">

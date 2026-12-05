@@ -21,20 +21,30 @@ class SitemapController extends Controller
         $urls = [];
 
         // Static pages, ordered by importance.
+        // Real last-modified dates: listing/project/article hubs change when
+        // their newest item changes; static pages change when their view file
+        // is edited. A constant "now" teaches crawlers to ignore lastmod.
+        $latest = fn ($query) => optional($query->max('updated_at'), fn ($d) => \Illuminate\Support\Carbon::parse($d));
+        $viewTime = fn (string $view) => \Illuminate\Support\Carbon::createFromTimestamp(@filemtime(resource_path("views/{$view}.blade.php")) ?: time())->setTimezone(config('app.timezone'));
+        $lastListing = $latest(Listing::active());
+        $lastProject = $latest(Project::published());
+        $lastArticle = $latest(Article::published());
+        $newest = collect([$lastListing, $lastProject, $lastArticle, $viewTime('home')])->filter()->max();
+
         $staticPages = [
-            ['loc' => route('home'), 'priority' => '1.0', 'freq' => 'daily'],
-            ['loc' => route('listings.index'), 'priority' => '0.9', 'freq' => 'daily'],
-            ['loc' => route('projects.index'), 'priority' => '0.9', 'freq' => 'weekly'],
-            ['loc' => route('titip-properti.create'), 'priority' => '0.8', 'freq' => 'monthly'],
-            ['loc' => route('kpr.index'), 'priority' => '0.8', 'freq' => 'monthly'],
-            ['loc' => route('articles.index'), 'priority' => '0.7', 'freq' => 'weekly'],
-            ['loc' => route('about.index'), 'priority' => '0.5', 'freq' => 'yearly'],
+            ['loc' => route('home'), 'priority' => '1.0', 'freq' => 'daily', 'mod' => $newest],
+            ['loc' => route('listings.index'), 'priority' => '0.9', 'freq' => 'daily', 'mod' => $lastListing ?? $viewTime('listings/index')],
+            ['loc' => route('projects.index'), 'priority' => '0.9', 'freq' => 'weekly', 'mod' => $lastProject ?? $viewTime('projects/index')],
+            ['loc' => route('titip-properti.create'), 'priority' => '0.8', 'freq' => 'monthly', 'mod' => $viewTime('titip-properti/create')],
+            ['loc' => route('kpr.index'), 'priority' => '0.8', 'freq' => 'monthly', 'mod' => $viewTime('kpr/index')],
+            ['loc' => route('articles.index'), 'priority' => '0.7', 'freq' => 'weekly', 'mod' => $lastArticle ?? $viewTime('articles/index')],
+            ['loc' => route('about.index'), 'priority' => '0.5', 'freq' => 'yearly', 'mod' => $viewTime('about/index')],
         ];
 
         foreach ($staticPages as $page) {
             $urls[] = [
                 'loc' => $page['loc'],
-                'lastmod' => now()->toAtomString(),
+                'lastmod' => $page['mod']->toAtomString(),
                 'changefreq' => $page['freq'],
                 'priority' => $page['priority'],
             ];
@@ -79,17 +89,19 @@ class SitemapController extends Controller
         $propertyTypes = PropertyType::all();
         Area::whereHas('listings', fn ($q) => $q->active())->chunk(200, function ($areas) use (&$urls, $propertyTypes) {
             foreach ($areas as $area) {
+                $areaMod = $area->listings()->active()->max('updated_at');
                 $urls[] = [
                     'loc' => route('area-landing.show', $area->slug),
-                    'lastmod' => now()->toAtomString(),
+                    'lastmod' => \Illuminate\Support\Carbon::parse($areaMod)->toAtomString(),
                     'changefreq' => 'weekly',
                     'priority' => '0.7',
                 ];
                 foreach ($propertyTypes as $type) {
-                    if ($area->listings()->active()->where('property_type_id', $type->id)->exists()) {
+                    $typeMod = $area->listings()->active()->where('property_type_id', $type->id)->max('updated_at');
+                    if ($typeMod) {
                         $urls[] = [
                             'loc' => route('area-landing.show-type', [$area->slug, $type->slug]),
-                            'lastmod' => now()->toAtomString(),
+                            'lastmod' => \Illuminate\Support\Carbon::parse($typeMod)->toAtomString(),
                             'changefreq' => 'weekly',
                             'priority' => '0.6',
                         ];
