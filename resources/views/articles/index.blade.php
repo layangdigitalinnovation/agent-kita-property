@@ -14,7 +14,7 @@
         @foreach ($articles as $article)
             <a href="{{ route('articles.show', $article) }}" class="group block bg-white border border-brand-line rounded-2xl overflow-hidden p-3 shadow-sm hover:shadow-md hover:border-brand-red/30 transition-all flex flex-col h-full">
                 <div class="relative aspect-[1.7/1] rounded-xl overflow-hidden mb-3 bg-brand-soft shrink-0">
-                    <img src="{{ $article->cover_image ? asset('storage/'.$article->cover_image) : asset('images/placeholder-property.jpg') }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <img loading="lazy" decoding="async" src="{{ $article->cover_image ? asset('storage/'.$article->cover_image) : asset('images/placeholder-property.jpg') }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     <div class="absolute left-3 top-3 h-6 px-3 bg-white/95 backdrop-blur rounded-full flex items-center text-[10px] font-black text-brand-red uppercase shadow-sm">{{ $article->category ?? 'Berita' }}</div>
                 </div>
                 <div class="flex flex-col flex-1 px-1 pb-1">

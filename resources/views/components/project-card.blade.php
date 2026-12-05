@@ -2,7 +2,7 @@
 <article class="bg-white border border-brand-line rounded-2xl overflow-hidden shadow-card flex flex-col h-full {{ $compact ? 'w-[270px] shrink-0' : '' }} relative hover:shadow-lg transition-shadow">
     <a href="{{ route('projects.show', $project) }}" class="absolute inset-0 z-10"></a>
     <div class="relative bg-brand-soft shrink-0 w-full" style="padding-bottom: 56.25%;">
-        <img src="{{ $project->cover_image ? asset('storage/'.$project->cover_image) : asset('images/hero-skyline.png') }}"
+        <img loading="lazy" decoding="async" src="{{ $project->cover_image ? asset('storage/'.$project->cover_image) : asset('images/hero-skyline.png') }}"
              alt="{{ $project->name }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         <span class="absolute left-3 top-3 h-6 px-3 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-white inline-flex items-center text-[10.5px] font-black uppercase z-20 shadow-sm">
             {{ $project->status }}

@@ -4,7 +4,7 @@
         <!-- Kolom 1: Logo & Deskripsi -->
         <div class="lg:col-span-3 lg:pr-4">
             <a href="{{ route('home') }}" class="inline-flex items-center mb-4 group py-1">
-                <img src="{{ asset('images/akp-logo-white.png') }}" alt="Agent KITA Property" class="h-9 sm:h-10 w-auto object-contain group-hover:scale-[1.02] transition-transform">
+                <img loading="lazy" decoding="async" src="{{ asset('images/akp-logo-white.png') }}" alt="Agent KITA Property" class="h-9 sm:h-10 w-auto object-contain group-hover:scale-[1.02] transition-transform">
             </a>
             <p class="text-[13px] font-medium text-white/70 leading-relaxed mb-6">
                 Mitra properti terpercaya untuk hunian, investasi, dan ruang usaha di Indonesia.

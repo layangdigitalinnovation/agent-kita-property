@@ -2,7 +2,7 @@
 <article class="bg-white border border-brand-line rounded-card overflow-hidden shadow-card flex flex-col h-full relative hover:shadow-lg transition-shadow">
     <a href="{{ route('listings.show', $listing) }}" class="absolute inset-0 z-10"></a>
     <div class="relative bg-brand-soft shrink-0 w-full" style="padding-bottom: 56.25%;">
-        <img src="{{ $listing->cover_image ? asset('storage/'.$listing->cover_image) : asset('images/hero-skyline.png') }}"
+        <img loading="lazy" decoding="async" src="{{ $listing->cover_image ? asset('storage/'.$listing->cover_image) : asset('images/hero-skyline.png') }}"
              alt="{{ $listing->title }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
         @if ($listing->badge)
             <span class="absolute left-2.5 top-2.5 h-[22px] px-2.5 rounded-full bg-gradient-to-r from-[#dc2626] to-[#b91c1c] text-white inline-flex items-center text-[10px] font-black uppercase z-20 shadow-sm">

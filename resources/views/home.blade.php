@@ -71,7 +71,7 @@
             <div class="lg:col-span-6 relative">
                 <div class="relative rounded-[32px] p-2 sm:p-2.5 bg-gradient-to-b from-white via-gray-50 to-gray-200/60 shadow-[0_30px_70px_-15px_rgba(2,11,28,0.18)] border border-gray-200/80">
                     <div class="relative rounded-[26px] overflow-hidden aspect-[16/10] sm:aspect-[16/11]">
-                        <img src="{{ asset('images/hero-modern-house.jpg') }}" alt="Rumah Impian KITA Property" class="w-full h-full object-cover select-none">
+                        <img fetchpriority="high" src="{{ asset('images/hero-modern-house.jpg') }}" alt="Rumah Impian KITA Property" class="w-full h-full object-cover select-none">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none"></div>
                     </div>
 
@@ -252,7 +252,7 @@
 
         <!-- Right: Modern Living Room Photo -->
         <div class="w-full md:w-[40%] min-h-[190px] md:min-h-full shrink-0 relative overflow-hidden">
-            <img src="{{ asset('images/promo-living-room.jpg') }}" alt="Promo Pilihan Hari Ini" class="w-full h-full object-cover">
+            <img loading="lazy" decoding="async" src="{{ asset('images/promo-living-room.jpg') }}" alt="Promo Pilihan Hari Ini" class="w-full h-full object-cover">
         </div>
     </div>
 </section>
@@ -314,7 +314,7 @@
                 </div>
                 <div class="w-full sm:w-[50%] min-h-[190px] sm:min-h-full shrink-0 relative overflow-hidden bg-gray-200">
                     <a href="{{ route('projects.show', $project->slug) }}" class="block w-full h-full">
-                        <img src="{{ $project->primary_image_url }}" alt="{{ $project->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" decoding="async" src="{{ $project->primary_image_url }}" alt="{{ $project->name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
                 </div>
             </div>
@@ -345,7 +345,7 @@
                 <!-- Thumbnail with Wishlist Heart & Badges -->
                 <div class="relative aspect-[16/10] overflow-hidden bg-gray-100 shrink-0">
                     <a href="{{ route('listings.show', $listing->slug) }}" class="block w-full h-full">
-                        <img src="{{ $listing->primary_image_url }}" alt="{{ $listing->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" decoding="async" src="{{ $listing->primary_image_url }}" alt="{{ $listing->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                     </a>
 
                     @if ($listing->badge)
@@ -556,7 +556,7 @@
             <a href="{{ route('articles.show', $article->slug) }}" class="bg-white border border-gray-200/90 rounded-2xl overflow-hidden p-4 sm:p-5 shadow-sm hover:shadow-lg hover:border-brand-red/40 hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between h-full">
                 <div>
                     <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-gray-100 mb-4 shadow-inner">
-                        <img src="{{ $article->cover_image_url }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <img loading="lazy" decoding="async" src="{{ $article->cover_image_url }}" alt="{{ $article->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                         <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur text-brand-red text-[10.5px] font-black uppercase tracking-wide shadow-sm">
                             {{ $article->category ?? 'Tips Properti' }}
                         </span>
@@ -606,7 +606,7 @@
             <div class="testimonial-slide bg-[#f8fafc] border border-gray-200/90 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 shadow-sm transition-all duration-300 {{ $index === 0 ? 'block' : 'hidden opacity-0' }}" data-slide="{{ $index }}">
                 <!-- Client Avatar -->
                 <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden shrink-0 shadow-sm border border-gray-200 bg-white">
-                    <img src="{{ $testimonial->photo_url }}" alt="{{ $testimonial->name }}" class="w-full h-full object-cover">
+                    <img loading="lazy" decoding="async" src="{{ $testimonial->photo_url }}" alt="{{ $testimonial->name }}" class="w-full h-full object-cover">
                 </div>
 
                 <!-- Quote Content -->
