@@ -6,37 +6,7 @@
 @section('og_image', $listing->cover_image ? asset('storage/' . $listing->cover_image) : asset('images/og-default.jpg'))
 
 @push('schema')
-<script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'Accommodation',
-    'name' => $listing->title,
-    'description' => Str::limit(strip_tags($listing->description ?? ''), 300),
-    'url' => route('listings.show', $listing),
-    'image' => $listing->images->isNotEmpty()
-        ? $listing->images->map(fn ($img) => asset('storage/' . $img->path))->prepend($listing->cover_image ? asset('storage/' . $listing->cover_image) : null)->filter()->values()->all()
-        : ($listing->cover_image ? asset('storage/' . $listing->cover_image) : asset('images/placeholder-property.jpg')),
-    'numberOfBedrooms' => $listing->bedrooms,
-    'numberOfBathroomsTotal' => $listing->bathrooms,
-    'floorSize' => ['@type' => 'QuantitativeValue', 'value' => $listing->building_area, 'unitCode' => 'MTK'],
-    'address' => [
-        '@type' => 'PostalAddress',
-        'streetAddress' => $listing->address,
-        'addressLocality' => $listing->area->name,
-        'addressRegion' => $listing->area->city,
-        'addressCountry' => 'ID',
-    ],
-    'offers' => [
-        '@type' => 'Offer',
-        'price' => $listing->price,
-        'priceCurrency' => 'IDR',
-        'availability' => $listing->status === 'active'
-            ? 'https://schema.org/InStock'
-            : 'https://schema.org/SoldOut',
-        'url' => route('listings.show', $listing),
-    ],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-</script>
+{!! \App\Support\Schema::listing($listing) !!}
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',

@@ -3,6 +3,10 @@
 @section('title', 'Artikel & Insight — Agent Kita Property')
 @section('meta_description', 'Artikel, tips, dan insight seputar membeli rumah, investasi properti, dan pengajuan KPR di Indonesia dari tim Agent Kita Property.')
 
+@push('schema')
+{!! \App\Support\Schema::itemList($articles, 'articles.show', 'title') !!}
+@endpush
+
 @section('content')
 <section class="max-w-[1280px] mx-auto px-8 pt-11">
     <h1 class="text-brand-navy text-[26px] font-black mb-8">Artikel & Insight</h1>

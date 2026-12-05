@@ -30,6 +30,10 @@
 </script>
 @endpush
 
+@push('schema')
+{!! \App\Support\Schema::itemList($listings, 'listings.show', 'title') !!}
+@endpush
+
 @section('content')
 <div class="max-w-[1280px] mx-auto px-8 pt-6 flex items-center gap-1.5 text-[#6d7890] text-[12.5px] font-bold flex-wrap">
     <a href="{{ route('home') }}" class="text-[#6d7890]">Beranda</a><span>/</span>

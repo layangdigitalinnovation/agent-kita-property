@@ -50,35 +50,7 @@
     <meta name="twitter:image" content="{{ $seoImage }}">
 
     {{-- ---------- Structured data: Organization (site-wide) ---------- --}}
-    <script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'RealEstateAgent',
-    'name' => 'Agent Kita Property',
-    'legalName' => 'PT. Cipta kreativitas persada',
-    'url' => url('/'),
-    'logo' => asset('images/akp-logo.png'),
-    'image' => asset('images/akp-logo.png'),
-    'description' => 'Platform properti untuk jual, beli, titip properti, project baru, dan simulasi KPR di kawasan Jabodetabek.',
-    'telephone' => '+62-896-8078-1999',
-    'email' => 'ciptakreativitaspersada@gmail.com',
-    'address' => [
-        '@type' => 'PostalAddress',
-        'streetAddress' => 'Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti kaya, kec. Setu',
-        'addressLocality' => 'Tangerang Selatan',
-        'addressRegion' => 'Banten',
-        'addressCountry' => 'ID',
-    ],
-    'areaServed' => [
-        'Jakarta',
-        'Tangerang',
-        'Tangerang Selatan',
-        'Bekasi',
-        'Depok',
-        'Bogor'
-    ],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-</script>
+    {!! \App\Support\Schema::organization() !!}
 
     {{-- Page-specific structured data (breadcrumbs, listings, articles) --}}
     @stack('schema')

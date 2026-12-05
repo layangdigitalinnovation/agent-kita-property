@@ -7,6 +7,10 @@
     : route('projects.index'))
 @section('robots', request('page', 1) > 1 ? 'noindex, follow' : 'index, follow, max-image-preview:large')
 
+@push('schema')
+{!! \App\Support\Schema::itemList($projects, 'projects.show', 'name') !!}
+@endpush
+
 @section('content')
 <section class="max-w-[1280px] mx-auto px-8 pt-11">
     <h1 class="text-brand-navy text-[28px] min-[900px]:text-[30px] font-black mb-2.5">Proyek Baru</h1>

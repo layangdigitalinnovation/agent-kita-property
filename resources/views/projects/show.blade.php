@@ -6,22 +6,7 @@
 @section('og_image', $project->cover_image ? asset('storage/' . $project->cover_image) : asset('images/og-default.jpg'))
 
 @push('schema')
-<script type="application/ld+json">
-{!! json_encode([
-    '@context' => 'https://schema.org',
-    '@type' => 'Residence',
-    'name' => $project->name,
-    'description' => Str::limit(strip_tags($project->description ?? ''), 300),
-    'url' => route('projects.show', $project),
-    'image' => $project->cover_image ? asset('storage/' . $project->cover_image) : asset('images/placeholder-property.jpg'),
-    'address' => [
-        '@type' => 'PostalAddress',
-        'addressLocality' => $project->area->name,
-        'addressRegion' => $project->area->city,
-        'addressCountry' => 'ID',
-    ],
-], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-</script>
+{!! \App\Support\Schema::project($project) !!}
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',

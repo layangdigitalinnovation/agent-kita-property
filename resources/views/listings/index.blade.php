@@ -11,6 +11,10 @@
     : route('listings.index'))
 @section('robots', request('page', 1) > 1 ? 'noindex, follow' : 'index, follow, max-image-preview:large')
 
+@push('schema')
+{!! \App\Support\Schema::itemList($listings, 'listings.show', 'title') !!}
+@endpush
+
 @section('content')
 @php
     $selectedTypes = collect(request('type', []))->map(fn($v) => (int)$v)->all();
