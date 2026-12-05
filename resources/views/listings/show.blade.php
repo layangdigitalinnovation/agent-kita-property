@@ -58,6 +58,25 @@
             <span>{{ $listing->building_area }} m² Bangunan</span>
         </div>
 
+        @php
+            $place = $listing->area ? \Illuminate\Support\Str::title(\Illuminate\Support\Str::lower($listing->area->name . ', ' . $listing->area->city)) : null;
+            $isRent = \Illuminate\Support\Str::upper((string) optional($listing->propertyType)->name) === 'KONTRAKAN';
+            $specs = implode(', ', array_filter([
+                $listing->land_area ? "luas tanah {$listing->land_area} m²" : null,
+                $listing->building_area ? "luas bangunan {$listing->building_area} m²" : null,
+                $listing->bedrooms ? "{$listing->bedrooms} kamar tidur" : null,
+                $listing->bathrooms ? "{$listing->bathrooms} kamar mandi" : null,
+            ]));
+        @endphp
+        @if ($listing->status === 'active')
+            <p class="text-[#3a455e] text-[13.5px] leading-relaxed font-medium mb-6">
+                <strong class="text-brand-navy font-extrabold">Ringkasan:</strong>
+                {{ $listing->title }}{{ $place ? " di {$place}" : '' }}, {{ $isRent ? 'ditawarkan' : 'dijual' }} {{ $listing->formatted_price }}.
+                {{ $specs ? \Illuminate\Support\Str::ucfirst($specs) . '.' : '' }}
+                Hubungi Agent Kita Property untuk jadwal survei.
+            </p>
+        @endif
+
         <h2 class="text-brand-navy text-[16px] font-extrabold mb-2">Deskripsi</h2>
         <div class="text-[#3a455e] text-[13.5px] leading-relaxed font-medium mb-6 editor-content">
             {!! $listing->description !!}

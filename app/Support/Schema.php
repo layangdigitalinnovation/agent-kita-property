@@ -161,6 +161,20 @@ class Schema
         ]);
     }
 
+    /** FAQPage; the same questions must be visible on the page. */
+    public static function faq(array $faqs): string
+    {
+        return self::script([
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => collect($faqs)->map(fn ($answer, $question) => [
+                '@type' => 'Question',
+                'name' => $question,
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $answer],
+            ])->values()->all(),
+        ]);
+    }
+
     private static function orgId(): string
     {
         return url('/') . '#organization';

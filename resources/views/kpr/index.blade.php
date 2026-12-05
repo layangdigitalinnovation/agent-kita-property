@@ -185,4 +185,9 @@
         </div>
     </div>
 </section>
+@include('partials.faq', ['faqs' => [
+    'Apa saja syarat dokumen pengajuan KPR?' => 'KTP pemohon dan pasangan (jika menikah), Kartu Keluarga, NPWP, serta buku nikah atau surat cerai jika berlaku.',
+    'Dokumen penghasilan apa yang diperlukan?' => 'Slip gaji 3 bulan terakhir, rekening koran atau tabungan 3 bulan terakhir, dan surat keterangan kerja. Wiraswasta melampirkan SIUP dan NPWP usaha.',
+    'Apakah hasil kalkulator KPR sudah pasti?' => 'Belum. Hasilnya estimasi, dan angka akhir mengikuti penilaian serta ketentuan bank.',
+]])
 @endsection

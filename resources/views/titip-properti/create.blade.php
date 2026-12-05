@@ -190,4 +190,10 @@
         </div>
     </aside>
 </section>
+@include('partials.faq', ['faqs' => [
+    'Bagaimana cara titip jual properti?' => 'Isi formulir online, tim kami memverifikasi data, lalu properti Anda dipromosikan.',
+    'Apakah ada biaya di muka?' => 'Tidak ada biaya di muka.',
+    'Kapan saya dihubungi?' => 'Dalam waktu 1x24 jam kerja.',
+    'Wilayah mana yang dilayani?' => 'Jakarta, Tangerang, Tangerang Selatan, Bekasi, Depok, dan Bogor.',
+]])
 @endsection
