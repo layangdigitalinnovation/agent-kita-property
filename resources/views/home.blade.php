@@ -51,20 +51,9 @@
                     </a>
                 </div>
 
-                <!-- Trust Metrics Strip -->
-                <div class="flex items-center gap-5 pt-6 border-t border-gray-200/70">
-                    <div class="flex -space-x-2.5 shrink-0">
-                        <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden bg-gray-200 shadow-sm"><img src="{{ asset('images/customer-dewi.jpg') }}" alt="Klien" class="w-full h-full object-cover"></div>
-                        <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden bg-[#01276e] text-white text-[10px] font-black flex items-center justify-center shadow-sm">AK</div>
-                        <div class="w-9 h-9 rounded-full border-2 border-white overflow-hidden bg-brand-red text-white text-[10px] font-black flex items-center justify-center shadow-sm">10k+</div>
-                    </div>
-                    <div>
-                        <div class="flex items-center gap-1.5 text-amber-500 text-xs font-black">
-                            <span>★★★★★</span>
-                            <span class="text-brand-navy font-black ml-0.5">4.9 / 5.0</span>
-                        </div>
-                        <div class="text-[12px] font-bold text-gray-500">Dipercaya ribuan pembeli & pemilik properti</div>
-                    </div>
+                <!-- Company line -->
+                <div class="pt-6 border-t border-gray-200/70 text-[13px] font-bold text-gray-500">
+                    Mitra properti sejak 2022 &middot; Jual, beli, titip properti &amp; KPR
                 </div>
             </div>
 
