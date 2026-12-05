@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Article extends Model
 {
-    use HasFactory;
+    use HasFactory, \App\Models\Concerns\NotifiesIndexNow;
 
     protected $fillable = ['title', 'slug', 'category', 'excerpt', 'body', 'cover_image', 'published_at'];
 
@@ -31,5 +31,15 @@ class Article extends Model
         }
 
         return asset('images/placeholder-property.jpg');
+    }
+
+    protected function indexNowRoute(): string
+    {
+        return 'articles.show';
+    }
+
+    public function isPublicState(): bool
+    {
+        return $this->published_at && $this->published_at->lte(now());
     }
 }

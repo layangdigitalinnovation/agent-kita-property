@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Project extends Model
 {
-    use HasFactory, SoftDeletes, Auditable;
+    use HasFactory, SoftDeletes, Auditable, \App\Models\Concerns\NotifiesIndexNow;
 
     protected $fillable = [
         'name', 'slug', 'developer_id', 'area_id', 'property_type_id', 'description', 'status',
@@ -89,5 +89,15 @@ class Project extends Model
         }
 
         return asset('images/hero-modern-house.jpg');
+    }
+
+    protected function indexNowRoute(): string
+    {
+        return 'projects.show';
+    }
+
+    public function isPublicState(): bool
+    {
+        return $this->is_published && (! $this->published_at || $this->published_at->lte(now()));
     }
 }

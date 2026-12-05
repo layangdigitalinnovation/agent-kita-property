@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Listing extends Model
 {
-    use HasFactory, SoftDeletes, Auditable;
+    use HasFactory, SoftDeletes, Auditable, \App\Models\Concerns\NotifiesIndexNow;
 
     protected $fillable = [
         'title',
@@ -113,5 +113,16 @@ class Listing extends Model
     public function getLandSizeAttribute(): ?int
     {
         return $this->land_area;
+    }
+
+    protected function indexNowRoute(): string
+    {
+        return 'listings.show';
+    }
+
+    public function isPublicState(): bool
+    {
+        return $this->status === 'active' && $this->is_published
+            && (! $this->published_at || $this->published_at->lte(now()));
     }
 }
