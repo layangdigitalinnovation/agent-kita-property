@@ -31,7 +31,7 @@ class Schema
                     'email' => setting('contact_email', 'ciptakreativitaspersada@gmail.com'),
                     'address' => [
                         '@type' => 'PostalAddress',
-                        'streetAddress' => 'Jl. Raya amd babakan pocis no. 2, Rt. 003/001, Kel. Bakti Jaya, kec. Setu',
+                        'streetAddress' => 'Setu',
                         'addressLocality' => 'Tangerang Selatan',
                         'addressRegion' => 'Banten',
                         'addressCountry' => 'ID',
